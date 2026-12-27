@@ -6,7 +6,7 @@
      level 2: the plainest shading; worn armour still shows). Turned on and off from the title page. */
 (function(){
 "use strict";
-var V='11.51',W=window,D=document;
+var V='11.52',W=window,D=document;
 function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,String(v))}catch(e){}return null}
 function fname(u){return String(u||'').split('#')[0].split('?')[0].split('/').pop()||'page'}
 

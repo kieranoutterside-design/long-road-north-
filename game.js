@@ -2513,6 +2513,29 @@ function startFail(e){const msg=(e&&e.message)||String(e);
   if(window.LRERR)LRERR('start: '+msg+(e&&e.stack?' | '+String(e.stack).split('\n').slice(1,3).join(' ').replace(/https?:\/\/[^\s)]*\//g,''):''));
   const d=document.createElement('div');d.className='sfail';d.innerHTML=`<div><h3>The world could not be drawn</h3><p>${escH(msg)}</p><p>Safe mode uses plainer graphics and often helps on phones. Your character is saved.</p><button class="tcont" data-safe="+"><span class="tc1">Restart in safe mode</span></button></div>`;document.body.appendChild(d)}
 function menuHead(t,sub){return`<div class="chead"><span class="cstep">${sub||'Main menu'}</span><h2>${t}</h2></div>`}
+/* v11.52 (CY): a hero carried from one place to another as one piece of text: from the game inside Claude to the app, or from an old phone to a new one. Nothing leaves the phone by itself: the player copies the text and pastes it where the hero is wanted */
+const CY={msg:'',txt:'',who:'',at:-1,
+ b64:u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},
+ u8:s=>{const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u},
+ pipe:async(u,q)=>new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(q)).arrayBuffer()),
+ sum:s=>{let h=2166136261;for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619);return(h>>>0).toString(36)},
+ /* words only, no marks a page could take for its own */
+ clean(o,d=0){if(typeof o==='string')return o.replace(/[<>]/g,'').slice(0,4000);if(!o||typeof o!=='object'||d>14)return o;if(Array.isArray(o))return o.map(x=>CY.clean(x,d+1));const r={};for(const k of Object.keys(o))if(k!=='__proto__'&&k!=='constructor'&&!/[<>"'&]/.test(k))r[k]=CY.clean(o[k],d+1);return r},
+ async out(i){const x=slotsAll()[i];if(!x)return null;const h=[x],sh=null;
+  let u=new TextEncoder().encode(JSON.stringify({v:1,g:BOOT.V||'',h,sh})),k='0';if(window.CompressionStream)try{u=await CY.pipe(u,new CompressionStream('deflate-raw'));k='1'}catch(e){}const b=CY.b64(u);return{n:h.length,who:String(x.name||''),t:`LRNHEROES.${k}.${b}.${CY.sum(b)}.END`}},
+ async read(t){const m=/LRNHEROES\.([01])\.([A-Za-z0-9+/=]+)\.([a-z0-9]{1,8})\.END/.exec(String(t).replace(/\s+/g,''));if(!m)throw Error('There is no hero in that text. Copy all of it, from LRNHEROES to END.');if(CY.sum(m[2])!==m[3])throw Error('Part of the text is missing. Copy it again, all of it.');
+  let u=CY.u8(m[2]);if(m[1]==='1'){if(!window.DecompressionStream)throw Error('This browser is too old to open the text.');u=await CY.pipe(u,new DecompressionStream('deflate-raw'))}const o=JSON.parse(new TextDecoder().decode(u));if(!o||o.v!==1||!Array.isArray(o.h))throw Error('That text comes from another version of the game.');
+  return{h:o.h.filter(x=>x&&typeof x==='object'&&CALL[x.call]&&ANC[x.anc]&&typeof x.name==='string'&&x.lvl>=1).map(x=>CY.clean(x)),sh:o.sh&&o.sh.it?CY.clean(o.sh):null}},
+ async in(t){const o=await CY.read(t),all=slotsAll(),same=(a,b)=>a&&b&&a.name===b.name&&a.call===b.call&&a.anc===b.anc;let add=0,upd=0,had=0,no=0;const nm=o.h.length===1?o.h[0].name:'';CY.at=-1;
+  for(const x of o.h){let i=all.findIndex(y=>same(y,x));if(i>=0){if((x.savedAt||0)<=(all[i].savedAt||0)){had++;CY.at=i;continue}upd++}else{i=all.findIndex(y=>!y);if(i<0){no++;continue}add++}try{localStorage.setItem(SK(i),JSON.stringify(x))}catch(e){throw Error('There is no room left on this phone.')}all[i]=x;CY.at=i}
+  let sh=0;if(o.sh)try{const c=JSON.parse(localStorage.getItem(SHK)||'null');if(!c||!c.it||!Object.keys(c.it).length){localStorage.setItem(SHK,JSON.stringify(o.sh));sh=1}}catch(e){}
+  const w=(n,a,b)=>n===1?a:b.replace('#',n);if(nm)return add?nm+' is here.':upd?nm+' was here already, from earlier, and is brought up to date.':had?nm+' is here already.':'There is no free slot for '+nm+'. All nine are taken.';
+  return[add?w(add,'One hero came over.','# heroes came over.'):'',upd?w(upd,'One was brought up to date.','# were brought up to date.'):'',had?w(had,'One was here already.','# were here already.'):'',no?w(no,'One found no free slot.','# found no free slot.'):'',sh?'The shared storage came too.':''].filter(Boolean).join(' ')||'Nobody was in it.'},
+ async copy(t,el){try{el.focus();el.select();el.setSelectionRange(0,t.length);if(document.execCommand('copy'))return true}catch(e){}try{await navigator.clipboard.writeText(t);return true}catch(e){return false}},
+ page(){const o=C.cy==='out',n=escH(CY.who);return`<div class="cbody cyb"><p class="cys" id="cym" role="status">${escH(CY.msg)}</p>${o?`<p>This is ${n} as one piece of text: level, gear, bags, quests and looks. Copy it, open the other game (the app, or another phone), and there choose Characters, then <b>Bring a hero in</b>. ${n} stays here as well.</p><textarea id="cyt" readonly rows="5" spellcheck="false">${CY.txt}</textarea>`:`<p>Paste the text that was copied in the other game. The heroes who are here already stay as they are.</p><textarea id="cyt" rows="5" spellcheck="false" placeholder="LRNHEROES…END"></textarea>`}</div>`},
+ bind(){const q=id=>document.getElementById(id),t=q('cyt'),say=m=>{CY.msg=m;q('cym').textContent=m};
+  if(q('cygo'))q('cygo').onclick=async()=>{if(C.cy==='out'){const ok=await CY.copy(CY.txt,t);say(ok?'Copied. Now paste it in the other game.':'Hold your finger on the text, choose Select all, then Copy.');if(ok)q('cygo').textContent='Copied';const y=q('cym');if(y.scrollIntoView)y.parentNode.scrollTop=0;return}
+   try{if(!t.value.trim()&&navigator.clipboard&&navigator.clipboard.readText)try{t.value=await navigator.clipboard.readText()}catch(e){}if(!t.value.trim()){say('Hold your finger on the box and choose Paste.');return}const m=await CY.in(t.value);C.cy=null;if(CY.at>=0)C.sel=CY.at;CY.msg=m;drawMenu()}catch(e){say(e.message||'That did not work.')}}}};
 function drawMenu(){
  const el=$('#startin'),m=C.menu,all=slotsAll(),n=all.filter(Boolean).length,meta=slotMeta(),last=meta.last!=null&&all[meta.last]?meta.last:all.findIndex(Boolean);
  const back=`<button id="mback">Back</button>`;let html='',foot='';
@@ -2528,18 +2551,20 @@ function drawMenu(){
    <button data-m="vid">${micon('vid')}<span>Video<small>Quality, detail</small></span></button>
    <button data-m="ctl">${micon('ctl')}<span>Controls<small>Touch, keys</small></span></button>
   </div></div><div class="tfoot"><span>v${BOOT.V||'10.30'}</span>${BOOT.safeHTML()}</div></div></div>`}
+ else if(m==='chars'&&C.cy){html=menuHead(C.cy==='out'?'Take '+escH(CY.who)+' along':'Bring a hero in','Your characters')+CY.page();foot=back+`<button id="cygo" class="go">${C.cy==='out'?'Copy':'Paste and add'}</button>`}
  else if(m==='chars'){if(C.sel===null)C.sel=last>=0?last:0;const sel=all[C.sel],have={};all.forEach(x=>{if(x)have[x.call]=(have[x.call]||[]).concat(x.name)});
-  html=menuHead('Your characters',`${n} of ${SLOTN} slots used`)+`<div class="cbody">`+all.map((x,i)=>x?`<button class="cslot${C.sel===i?' sel':''}" data-slot="${i}"><span class="sn">${x.name}</span><span class="sl">${slotLine(x)}</span><span class="sp">${LOC[x.loc]?placeName(x.loc,x.px,x.pz):''}${x.savedAt?' · played '+agoStr(x.savedAt):''}</span></button>`:`<button class="cslot empty${C.sel===i?' sel':''}" data-slot="${i}">${micon('plus')}<span class="sn">Empty slot</span><span class="sl">${C.sel===i?'Create a new character here':'Tap to choose'}</span></button>`).join('')+
+  html=menuHead('Your characters',`${n} of ${SLOTN} slots used`)+`<div class="cbody">${CY.msg?`<p class="cys" role="status">${escH(CY.msg)}</p>`:''}<div class="cyr">${sel?`<button id="cyout">Take ${escH(sel.name)} along</button>`:''}<button id="cyin">Bring a hero in</button></div>`+all.map((x,i)=>x?`<button class="cslot${C.sel===i?' sel':''}" data-slot="${i}"><span class="sn">${x.name}</span><span class="sl">${slotLine(x)}</span><span class="sp">${LOC[x.loc]?placeName(x.loc,x.px,x.pz):''}${x.savedAt?' · played '+agoStr(x.savedAt):''}</span></button>`:`<button class="cslot empty${C.sel===i?' sel':''}" data-slot="${i}">${micon('plus')}<span class="sn">Empty slot</span><span class="sl">${C.sel===i?'Create a new character here':'Tap to choose'}</span></button>`).join('')+
    `<div class="clsrow">${Object.keys(CALL).map(k=>`<span class="${have[k]?'on':''}" title="${have[k]?have[k].join(', '):'No one yet'}">${CALL[k].n}${have[k]?' ✓':''}</span>`).join('')}</div><p class="mini">Nine slots, one for each class if you like: the classes you already play are ticked.</p></div>`;
   foot=back+(sel?`<button id="mdel" class="${C.del?'warn':''}">${C.del?'Tap again to delete':'Delete'}</button><button id="mlook">Looks</button><button id="mplay" class="go">Play</button>`:`<button id="mcreate" class="go">New character</button>`)}
  else{const T_={snd:['Sound',soundHTML()],vid:['Video',videoHTML()],ctl:['Controls',controlsHTML()]}[m];html=menuHead(T_[0])+`<div class="cbody">${T_[1]}</div>`;foot=back}
- el.innerHTML=m==='main'?html:`<div id="cpanel" class="menu">${html}${foot?`<div class="cfoot">${foot}</div>`:''}</div>${m==='chars'&&all[C.sel]?'<div class="hint">⇆ Drag to turn</div>':''}`;
+ el.innerHTML=m==='main'?html:`<div id="cpanel" class="menu">${html}${foot?`<div class="cfoot">${foot}</div>`:''}</div>${m==='chars'&&!C.cy&&all[C.sel]?'<div class="hint">⇆ Drag to turn</div>':''}`;
  /* the 3D view only on the Characters page, and only after the page itself is on screen */
- if(m==='chars'){const sel=all[C.sel];if(sel)pvSafe(()=>W3.preview(charLook(sel),'body',false),escH(sel.name)+' · '+slotLine(sel));else pvSafe(()=>{cPreview();W3.previewHide()},'an empty slot')}
+ if(m==='chars'&&!C.cy){const sel=all[C.sel];if(sel)pvSafe(()=>W3.preview(charLook(sel),'body',false),escH(sel.name)+' · '+slotLine(sel));else pvSafe(()=>{cPreview();W3.previewHide()},'an empty slot')}
  else{pvOff();if(m==='main'&&last>=0){const w=w3get();if(w&&w.heroFor)w.heroFor(charLookSrc(all[last]))}}
  const q=id=>document.getElementById(id),P=el;
  P.querySelectorAll('[data-m]').forEach(b=>b.onclick=()=>{C.menu=b.dataset.m;C.del=false;drawMenu()});
- if(q('mback'))q('mback').onclick=()=>{C.menu='main';C.del=false;drawMenu()};
+ if(q('mback'))q('mback').onclick=()=>{CY.msg='';if(C.cy){C.cy=null;drawMenu();return}C.menu='main';C.del=false;drawMenu()};
+ if(q('cyin'))q('cyin').onclick=()=>{C.cy='in';CY.msg='';drawMenu()};if(q('cyout'))q('cyout').onclick=async()=>{const o=await CY.out(C.sel);if(!o)return;CY.txt=o.t;CY.who=o.who;CY.msg=Math.max(1,Math.round(o.t.length/1024))+' KB of text';C.cy='out';drawMenu()};if(C.cy&&m==='chars')CY.bind();
  if(q('mcont'))q('mcont').onclick=()=>playSlot(last);
  const newChar=i=>{if(i<0)return;Object.assign(C,{slot:i,step:1,name:'',anc:'man',call:null,path:null,trait:null,start:null,look:null,tab:'body',sure:false,edit:null});drawCreate()};
  if(q('mnew'))q('mnew').onclick=()=>newChar(freeSlot());
