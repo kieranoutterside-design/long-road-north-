@@ -666,7 +666,7 @@ function reins(x,held){if(x.skins.held)x.skins.held.visible=!!held;if(x.skins.lo
 async function make(){const o=own();if(!o)return null;const key=[o.a,o.c,o.cl,o.pk].join();if(h&&made===key)return h;const K=await need(o.a);await K.cloth(o.cl);
  if(h&&h.kind!==o.a){G.scene.remove(h.g);h=null}
  if(!h){h=HK.horse(K.mv);h.kind=o.a;h.grip=RULE.grip;h.zip=RULE.zip;h.wade=1.9;h.g.scale.setScalar(1.05);h.g.rotation.order='YXZ';h.g.visible=false;G.scene.add(h.g);HK.fresh(h)}
- if(!mat)mat=G.charMat();made=key;lod=-1;look();return h}
+ if(!mat){mat=G.charMat();const o_=mat.onBeforeCompile,k_=mat.customProgramCacheKey;mat.onBeforeCompile=(q,w)=>{o_.call(mat,q,w);q.uniforms.uGo=GO;q.fragmentShader='uniform float uGo;\n'+q.fragmentShader.replace(/void\s+main\s*\(\s*\)\s*\{/,m=>m+'if(uGo>0.&&fract(52.9829189*fract(dot(floor(gl_FragCoord.xy),vec2(.06711056,.00583715))))<uGo)discard;')};mat.customProgramCacheKey=()=>k_.call(mat)+'go'}made=key;lod=-1;look();return h}
 /* how finely he is drawn: near, middle, far */
 function look(){if(!h||!own())return;const d=up()?0:Math.hypot(h.g.position.x-G.cam.position.x,h.g.position.z-G.cam.position.z),l=up()?(G.MOBILE&&A.far?1:0):d<(lod===0?19:16)?0:d<(lod===2?46:52)?1:2;if(l!==lod){lod=l;dress(own(),{held:A.s==='ride'},l,h,mat)}}
 /* the hero as he sits in the saddle: the same figure with closed hands, his weapon put away */
@@ -697,10 +697,14 @@ function path(ax,az,bx,bz){const d=Math.hypot(bx-ax,bz-az),n=Math.ceil(d/1.6);le
 function comesFrom(x,z){const back=P.yaw,L=rails(x,z,46);let best=null,bs=9;for(const[d0,d1,wide]of[[30,40,1.0],[22,32,1.5],[16,24,2.2],[9,16,3.14],[5.5,9,3.14]]){for(let i=0;i<26;i++){const a=back+rnd(-wide,wide),d=rnd(d0,d1),X=x+Math.sin(a)*d,Z=z+Math.cos(a)*d;if(!clear(X,Z))continue;const q=path(X,Z,x,z)+(L.length?across(X,Z,x,z,L)*.16:0)+(Math.abs(wrap(a-back))>1.25?.07:0);if(q<bs){bs=q;best=[X,Z]}}if(best&&bs<.08)return best}return best||[x+Math.sin(back)*3.4,z+Math.cos(back)*3.4]}
 /* led out for the first time: from in front of you, where you see him come */
 function ledOut(x,z){let best=null,bs=9;for(let i=0;i<40;i++){const a=P.yaw+Math.PI+rnd(-1.0,1.0),d=rnd(10,16),X=x+Math.sin(a)*d,Z=z+Math.cos(a)*d;if(!clear(X,Z))continue;const q=path(X,Z,x,z)+Math.abs(wrap(a-P.yaw-Math.PI))*.05;if(q<bs){bs=q;best=[X,Z]}}return best&&bs<.2?best:comesFrom(x,z)}
-function put(x,z,a){HK.fresh(h);h.g.position.set(x,land(x,z),z);h.g.rotation.set(0,a,0);h.g.visible=true;h.E=h.C=null;A.wd=null}
+const GO={value:0},shade=on=>h.g.traverse(m=>{if(m.isMesh)m.castShadow=on});
+/* nobody rides him: he runs off by the clearest way, away from you, and is not seen again until you whistle */
+function leave(){const p=h.g.position,f=h.g.rotation.y,aw=Math.atan2(p.x-P.x,p.z-P.z),L=rails(p.x,p.z,46);let b=aw,bs=99;for(let i=0;i<24;i++){const a=i/24*TAU,X=p.x+Math.sin(a)*34,Z=p.z+Math.cos(a)*34,q=path(p.x,p.z,X,Z)*4+across(p.x,p.z,X,Z,L)*.25+Math.abs(wrap(a-aw))*.22+Math.abs(wrap(a-f))*.16;if(q<bs){bs=q;b=a}}A.m='leave';A.lt=0;A.la=b;A.want=0;h.E=h.C=null}
+function vanish(){h.g.visible=false;A.s='none';A.m='stand';GO.value=0;shade(true)}
+function put(x,z,a){GO.value=0;shade(true);HK.fresh(h);h.g.position.set(x,land(x,z),z);h.g.rotation.set(0,a,0);h.g.visible=true;h.E=h.C=null;A.wd=null}
 
 /* ---------------------------------------------------------------- the button: whistle, get on, get off */
-const why=()=>{if(!own())return'You have no horse yet. Any stable-master can help you to one.';if(G.DG.on||G.DG.busy)return`${own().n} will not follow you under the ground.`;if(G.SKM.on||G.SKM.busy)return'Not during a skirmish.';if(S.hp<=0)return'-';if(G.CB.on)return`Not while they are after you. ${own().n} waits at a safe distance.`;if(G.hAt(P.x,P.z)<-.55)return'Not in the water.';return''};
+const why=()=>{if(!own())return'You have no horse yet. Any stable-master can help you to one.';if(G.DG.on||G.DG.busy)return`${own().n} will not follow you under the ground.`;if(G.SKM.on||G.SKM.busy)return'Not during a skirmish.';if(S.hp<=0)return'-';if(G.CB.on)return`Not while they are after you. ${own().n} keeps well away.`;if(G.hAt(P.x,P.z)<-.55)return'Not in the water.';return''};
 async function press(){if(!G||G.paused())return;const o=own();if(A.s==='ride'){off();return}if(up())return;const w=why();if(w){if(w!=='-')say(w);return}
  A.want=1;if(!h||made!==[o.a,o.c,o.cl,o.pk].join()){try{await make()}catch(e){say('He cannot hear you just now.');return}if(!own()||up())return}
  const d=A.s==='out'&&h.g.visible?Math.hypot(h.g.position.x-P.x,h.g.position.z-P.z):1e9;
@@ -716,7 +720,7 @@ function off(then){if(A.s!=='ride')return;if(h.D&&h.D.deep>.42){say(`Not in deep
 /* at once, wherever he is (a door, a journey, a new place) */
 function drop(){if(!up())return;A.todo=null;const q=G.hAt(P.x,P.z)<-.6?bank(P.x,P.z):[P.x,P.z];stand(q[0],q[1],h?h.g.rotation.y:P.face,null)}
 /* the hero himself takes over again */
-function stand(x,z,a,sn){A.s=h?'out':'none';A.m='stand';A.mt=rnd(4,9);A.halt=0;A.bl=sn?1:0;A.snap=sn;P.x=x;P.z=z;P.face=P.faceV=a;if(r){if(r.g.parent)r.g.parent.remove(r.g);r.off=null}if(h){HK.alight(h,null);reins(h,false)}show(false);A.cy=A.cy;const f=A.todo;A.todo=null;if(f)f()}
+function stand(x,z,a,sn){A.s=h?'out':'none';A.m='stand';A.mt=rnd(4,9);A.halt=0;A.lv=0;A.lw=.9;A.bl=sn?1:0;A.snap=sn;P.x=x;P.z=z;P.face=P.faceV=a;if(r){if(r.g.parent)r.g.parent.remove(r.g);r.off=null}if(h){HK.alight(h,null);reins(h,false)}show(false);A.cy=A.cy;const f=A.todo;A.todo=null;if(f)f()}
 function show(on){const H=document.documentElement;H.classList.toggle('riding',on);H.classList.toggle('ridefight',on&&fights());btn()}
 const fights=()=>RULE.fight(G.zone(),S.lvl);
 /* every bone of a figure as it is this moment, and where its hips are in the world: so that the next figure can start from there */
@@ -795,9 +799,10 @@ const calm=R=>{let m=0;for(const n of['hips','neck'])m=Math.max(m,R.P[n].distanc
 function roam(dt){const g=h.g,p=g.position,d=Math.hypot(p.x-P.x,p.z-P.z),onFoot=!up();let want={v:0,turn:0};
  if(d>RULE.hears+20&&A.s==='out'){g.visible=false;A.s='none';return}
  const fight=G.CB.on;let mind=true;
- if(fight&&A.s==='out'&&A.m!=='flee'&&A.m!=='wait'){let n=99,cx=0,cz=0,k=0;for(const e of G.CB.list)if(e.st!=='dead'&&!e.gone){const q=Math.hypot(e.x-p.x,e.z-p.z);n=Math.min(n,q);if(q<40){cx+=e.x;cz+=e.z;k++}}if(n<13||d<7){A.m='flee';h.E=h.C=null;A.fx=k?cx/k:P.x;A.fz=k?cz/k:P.z}}
- if(A.m==='flee'){A.mt=2.5;const x=A.fx===undefined?P.x:A.fx,z=A.fz===undefined?P.z:A.fz,q=Math.hypot(p.x-x,p.z-z);if(q<30&&d<44){want={v:lerp(9,3,sm(20,30,q)),turn:lim(wrap(Math.atan2(p.x-x,p.z-z)-g.rotation.y)*1.4,-1,1)}}else if(!fight){A.m='back';A.fx=A.fz=undefined}else want.turn=lim(wrap(Math.atan2(P.x-p.x,P.z-p.z)-g.rotation.y)*.8,-1,1)*(h.D&&h.D.v<.3?.6:0)}
- else if(A.m==='back'){/* the fight is over: he comes back and waits a few steps away */if(d>6.5&&onFoot){A.mt-=dt;if(A.mt<0)want={v:lerp(2.2,6.2,sm(7,16,d)),turn:lim(wrap(Math.atan2(P.x-p.x,P.z-p.z)-g.rotation.y)*1.5,-1,1)}}else{A.m='stand';A.mt=rnd(5,9)}}
+ if(fight&&(A.m==='stand'||A.m==='come'||A.m==='meet')||A.m==='flee'||A.m==='back')leave();
+ if(A.m==='stand'){A.lv=(A.lv||0)+dt;if(A.lv>(A.lw||6))leave()}else if(A.m!=='leave'){A.lv=0;A.lw=6;if(GO.value>0){GO.value=Math.max(0,GO.value-dt*3);if(!GO.value)shade(true)}}
+ if(A.m==='leave'){A.lt+=dt;want={v:lerp(4,A.town?6.6:11,sm(.2,1.8,A.lt)),turn:lim(wrap(A.la-g.rotation.y)*1.5,-1,1)};
+  if(A.lt>2&&d>(A.town?13:22)||A.lt>4.5){if(!GO.value)shade(false);GO.value+=dt*1.15;if(GO.value>=1){vanish();return}}}
  else if(A.m==='wait'){A.mt-=dt;want={v:Math.max(h.D?h.D.v:0,3),turn:lim(wrap(Math.atan2(P.x-p.x,P.z-p.z)-g.rotation.y)*1.5,-1,1)};if(d<16)want.v=Math.min(want.v,2);if(A.mt<0){A.m='come';h.C=null}}
  else if(A.m==='meet'){want=meet(dt,d);mind=d>4}
  else if(A.m==='come'){if(G.CB.on||S.hp<=0){A.m='stand'}else{const still=G.speed()<.6&&G.stick()<.13,s=HK.come(h,spot(P.x,P.z),dt,{most:14.5,brake:4.6});if(s.here){if(still&&A.want){A.want=0;mount();return}if(!still&&d>2.4)h.C=null}want=s;if(!still)A.cN=A.cF=0;A.cT=(A.cT||0)+dt;A.cN=d<7.5?(A.cN||0)+dt:0;if(A.cN>1.6&&!A.cF){A.cF=1;h.C=null}if(d<2.6||A.cF>1||A.cF&&d<12)mind=false;if(!A.cL)A.cL=3.6+d/9;if(A.cT>A.cL&&d>(A.cF?9:3)){A.cL=0;A.cF=2;/* he cannot find the way: he is let through where nobody looks */const q=comesFrom(P.x,P.z);put(q[0],q[1],Math.atan2(P.x-q[0],P.z-q[1]));A.cT=0}if(s.here&&!A.want){A.m='stand';A.mt=6}}}
@@ -863,7 +868,7 @@ function hint(){const o=own();if(!o)return;if(!o.t){o.t=1;say(`Push the stick an
 /* ---------------------------------------------------------------- what the world tells him */
 function start(g){G=g;T=g.T;P=g.P;HK=HorseKit(T);_p=pV();_q=new T.Quaternion();button();if(own())setTimeout(()=>{make().catch(()=>{})},2500)}
 /* the hero has been set down somewhere else at once: his horse comes along */
-function moved(){if(!h||!own())return;if(up())drop();const was=A.s==='out'&&h.g.visible;A.s='none';h.g.visible=false;if(was&&!G.DG.on&&!G.SKM.on)setTimeout(()=>{if(up()||A.s!=='none'||G.DG.on)return;let q=null;const L=rails(P.x,P.z,20);for(let i=0;i<60&&!q;i++){const a=rnd(0,TAU),d=rnd(4.5,9),x=P.x+Math.sin(a)*d,z=P.z+Math.cos(a)*d;if(clear(x,z)&&path(x,z,P.x,P.z)<.2&&!across(x,z,P.x,P.z,L))q=[x,z]}if(q){put(q[0],q[1],rnd(0,TAU));A.s='out';A.m='stand';A.mt=5}},60)}
+function moved(){if(!h||!own())return;if(up())drop();const was=false;A.s='none';h.g.visible=false;if(was&&!G.DG.on&&!G.SKM.on)setTimeout(()=>{if(up()||A.s!=='none'||G.DG.on)return;let q=null;const L=rails(P.x,P.z,20);for(let i=0;i<60&&!q;i++){const a=rnd(0,TAU),d=rnd(4.5,9),x=P.x+Math.sin(a)*d,z=P.z+Math.cos(a)*d;if(clear(x,z)&&path(x,z,P.x,P.z)<.2&&!across(x,z,P.x,P.z,L))q=[x,z]}if(q){put(q[0],q[1],rnd(0,TAU));A.s='out';A.m='stand';A.mt=5}},60)}
 /* a tap on an enemy from the saddle, where he may not fight from it: he gets off, and fights on foot */
 function tapped(e){if(A.s==='ride'&&!fights()&&e&&!A.halt)off()}
 /* the ground under his hooves holds him: nobody walks through a standing horse */
