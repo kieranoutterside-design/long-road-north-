@@ -977,11 +977,11 @@ QUESTS.crafthall={n:'The Crafting Hall',giver:'craftmaster',reg:1,lv:5,type:'tal
  prog:'“The crafting hall stands on the west side of Aldmere, inside the walls. Master Haldor Brightwright keeps it.”',
  end:'Master Brightwright wipes his hands on his apron and looks you up and down. “Level five and still breathing. Good. Then it is time you could make something as well as break it. Metal, lore or wood: choose one, and I will tell you all there is to know.”',coin:15,
  after:()=>openCraft('master')};
-/* your own horse (horse.js): word comes at level 10; Wenna at Brackenford has one for you (so does every other stable-master) */
-QUESTS.ownhorse={n:'A Mount of Your Own',giver:'st_bf',reg:2,lv:10,type:'talk',to:'st_bf',auto:1,
- offer:'A stable lad on a muddy cob draws up beside you and says his piece in one breath. <i>“Wenna Fairholt at Brackenford says you have walked far enough. She has one in the paddock who will carry nobody, and she thinks he is waiting for somebody. She says it might be you.”</i>',
- prog:'“The stables at Brackenford stand by the south road. Come and be looked over.”',
- end:'Wenna looks at your boots, then at your hands. “Good. You have gentle hands. Stand still, hold one out flat, and let him come to you. He does the choosing, whatever they tell you. After that you need only whistle.”',coin:0,after:()=>{if(typeof S!=='undefined'&&S&&window.LRH&&!S.horse&&S.lvl>=LRH.RULE.level)openStable('st_bf')}};
+/* your own horse (horse.js): word comes at level 5; Hob Ridley in Aldmere has one for you (so does every other stable-master) */
+QUESTS.ownhorse={n:'A Mount of Your Own',giver:'st_al',reg:1,lv:5,type:'talk',to:'st_al',auto:1,
+ offer:'A stable lad on a muddy cob draws up beside you and says his piece in one breath. <i>“Hob Ridley at the stables in Aldmere says you have walked far enough. He has one in the yard who will carry nobody, and he thinks he is waiting for somebody. He says it might be you.”</i>',
+ prog:'“The stables are in Aldmere, just inside the gate. Come and be looked over.”',
+ end:'Hob looks at your boots, then at your hands. “Good. You have gentle hands. Stand still, hold one out flat, and let him come to you. He does the choosing, whatever they tell you. After that you need only whistle.”',coin:0,after:()=>{if(typeof S!=='undefined'&&S&&window.LRH&&!S.horse&&S.lvl>=LRH.RULE.level)openStable('st_al')}};
 /* ---------- v10.47: about twenty side quests in every zone. Many send you to the camps and outposts (clear one, kill its leader, or take or break
    something inside it) and down into the caves and dungeons (clear one, or find something left down there). Quests flagged v47 place their own props. ---------- */
 {const Q47={
