@@ -104,3 +104,11 @@ Cut from these recordings (trimmed, levelled, mono, MP3 112 kbps; the strike and
   "Medieval Lute Chords" by f-r-a-g-i-l-e - https://freesound.org/people/f-r-a-g-i-l-e/sounds/506266/ - used in luN_1-6 (the basic note), luStrike, luHeal, luDirge, luCrit, luBuff
   "Mandolin Strum High G Chord.wav" by gollybob - https://freesound.org/people/gollybob/sounds/413490/ - used in luWar, luStrike, luCrit
   "1600s.mp3" by outerandeventhorizon - https://freesound.org/people/outerandeventhorizon/sounds/488809/ - used in luGrand
+
+== The horse (hs/snd.mp3, v11.50; CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/) ==
+Hooves, breath, snorts, saddle leather, bridle, boots and the whistle, cut from recordings on freesound.org (trimmed, levelled, mono), among them:
+  craigsmith (479691, 675425, 479700, 479789, 675424, 437110, 481925, 481831), swiftoid (182504), gbnelso (684446), BenDrain (488070, 488071, 488073, 488074, 487858, 487859),
+  Yoyodaman234 (223154), GiocoSound (421135), mrrap4food (619069), metaepitome (275388), bruno.auzet (538697), TheKingOfGeeks360 (861234), foxen10 (149024), CHallSmith (870711), Topschool (443214)
+
+== The wardrobe (inside wardrobe.js, v11.50; CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/) ==
+Cloth and leather, cut from these recordings on freesound.org: 870604, 555307, 494797, 770050. The mail is the game's own recording (above).

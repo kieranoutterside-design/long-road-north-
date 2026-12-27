@@ -1,6 +1,7 @@
 "use strict";
 /* The Long Road North — 3D world (three.js r160). Uses LOC, EDGES, NPC, S, WX and helpers from game.js */
 const W3=(()=>{
+const LRH_=window.LRH||null;/* your own horse (horse.js) */
 /* v11.41: a timer set while a power is being used still belongs to that power when it goes off (HA) */
 const setTimeout=(f,t,...a)=>{let g=f;try{if(typeof f==="function")g=HA.wrap(f)}catch(e){}return window.setTimeout(g,t,...a)};
 const{lpNrm,lpWeld,lpAO,lp2Soft}=LRSHAPE;/* v11.26: the finish of a body: shape.js */
@@ -308,7 +309,7 @@ function biome(x,z,h,out,bare){
 const canvas=document.getElementById('gl');let renderer;BSTEP('the 3D renderer');
 try{renderer=new T.WebGLRenderer({canvas,antialias:!SAFE,powerPreference:SAFE?'default':'high-performance'})}catch(e){document.getElementById('nogl').classList.remove('hid');try{if(window.LRERR)LRERR('WebGL: '+(e&&e.message||e))}catch(x){}return{dead:1,frames:()=>0,previewHide(){},preview(){},lookOf:()=>({}),defLook:()=>({}),previewOff(){},start(){},panel(){},fighting:()=>false,ambush(){},look(){},pause(){},foeClear(){},teleport(){},place:()=>'wild',region:()=>null,setQ(){},q:()=>0}}
 /* a small note at the top of the screen when something goes wrong, so it can be reported (tap to close) */
-const ERRBOX=window.LRERR||(()=>{let el=null,n=0;return m=>{try{if(++n>4)return;if(!el){el=document.createElement('div');el.style.cssText='position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:99999;background:rgba(58,16,10,.94);color:#ffe9dc;font:13px/1.35 sans-serif;padding:9px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;box-shadow:0 2px 10px rgba(0,0,0,.5)';el.onclick=()=>{el.remove();el=null;n=0};document.body.appendChild(el);el.textContent='Something went wrong (v11.49). Tap to close.'}el.textContent+='\n'+String(m).slice(0,320)}catch(e){}}})();
+const ERRBOX=window.LRERR||(()=>{let el=null,n=0;return m=>{try{if(++n>4)return;if(!el){el=document.createElement('div');el.style.cssText='position:fixed;left:8px;right:8px;top:calc(env(safe-area-inset-top,0px) + 8px);z-index:99999;background:rgba(58,16,10,.94);color:#ffe9dc;font:13px/1.35 sans-serif;padding:9px 12px;border-radius:8px;white-space:pre-wrap;word-break:break-word;box-shadow:0 2px 10px rgba(0,0,0,.5)';el.onclick=()=>{el.remove();el=null;n=0};document.body.appendChild(el);el.textContent='Something went wrong (v11.50). Tap to close.'}el.textContent+='\n'+String(m).slice(0,320)}catch(e){}}})();
 if(!window.LRERR){addEventListener('error',e=>{if(e&&e.message)ERRBOX(e.message+' ('+String(e.filename||'').split('/').pop()+':'+e.lineno+')')});
 addEventListener('unhandledrejection',e=>{const r=e&&e.reason;ERRBOX('promise: '+(r&&r.message||r))})}
 let RUN0=1e12;function safeMode(why){if(SAFE>=2)return;try{if(window.LRBOOT)LRBOOT.setSafe(SAFE+1);else localStorage.setItem('lr_safe',String(SAFE+1))}catch(e){}ERRBOX('The 3D graphics stopped ('+why+'). Switching to safe mode (plainer graphics) and restarting…');setTimeout(()=>{try{location.reload()}catch(e){}},1800)}
@@ -1533,6 +1534,7 @@ const set6=(p,x,z,ry=0,s=1,dy=0,ns)=>Q6.add(p,x,y6(x,z)+dy,z,ry,s,null,ns);
 const lamp6=(x,z,ry,old)=>{if(W7N&&zone6(x,z)===7){set6(Q6.bLamp(Math.floor(h6(x,z,2)*3)),x,z,ry);const lx=x+Math.cos(ry)*.55,lz=z-Math.sin(ry)*.55,y=y6(x,z)+2.35;if(old)Object.assign(old,{x:lx,y,z:lz});else FIRES.push({x:lx,y,z:lz});return}set6(Q6.lampPost(),x,z,ry);const lx=x+Math.cos(ry)*.78,lz=z-Math.sin(ry)*.78,y=y6(x,z)+2.36;if(old)Object.assign(old,{x:lx,y,z:lz});else FIRES.push({x:lx,y,z:lz})};
 /* a run of fence, wall or rail along a line of points, laid to the ground */
 const run6=(f,pts,max=4.8)=>{for(let i=0;i<pts.length-1;i++){const[ax,az]=pts[i],[bx,bz]=pts[i+1],l=Math.hypot(bx-ax,bz-az),n=Math.max(1,Math.round(l/max));for(let k=0;k<n;k++){const x0=ax+(bx-ax)*k/n,z0=az+(bz-az)*k/n,x1=ax+(bx-ax)*(k+1)/n,z1=az+(bz-az)*(k+1)/n,y0=y6(x0,z0),y1=y6(x1,z1),L_=Math.hypot(x1-x0,z1-z0);Q6.add(f(L_,y1-y0,Math.abs(Math.round(x0*7+z0*3))+k),(x0+x1)/2,(y0+y1)/2,(z0+z1)/2,Math.atan2(-(z1-z0),x1-x0))}}};
+const HRAIL=[],runR=(f,pts,max)=>{for(let i=0;i<pts.length-1;i++)HRAIL.push([pts[i][0],pts[i][1],pts[i+1][0],pts[i+1][1]]);run6(f,pts,max)};/* the rails, told to the horse */
 /* [x, z, storeys, stone below, blue roof, shutters] */
 const SH6=[[.055,.165,.130],[.045,.110,.300],[.300,.110,.035],[.075,.215,.050]],AL6=[[-1199.3,47.7,2,0,0,2],[-1212.3,55.5,2,1,0,1],[-1223.7,40.4,1,1,0,3],[-1255.5,42.9,1,1,1,1],[-1252.9,85.2,1,1,0,1],[-1267.3,97.9,2,0,0,2],[-1282.4,88.1,1,0,0,2],[-1197.8,72,2,1,0,0]];
 /* ---- houses ---- what a house is made of follows from the country and the old house's style */
@@ -1571,7 +1573,7 @@ if(Q6){
   if(R_===5){set6(Q6.once('tps'+q,()=>Q6.tepee({q:20+q,r:2.4,h:4.2,snow:1,lit:q===2})),x,z,ry);return}if(R_===4&&a<.6){const c=['blue','red','purple','green'][Math.floor(h6(x,z,6)*4)];set6(Q6.once('t4'+c+q,()=>Q6.tent({q,c:CL[c],lit:q===2})),x,z,ry);return}
   if(R_===1&&a<.55){const c=['red','blue','purple','green','gold'][Math.floor(h6(x,z,6)*5)];set6(Q6.once('t'+c+q,()=>Q6.tent({q,c:CL[c],lit:q===2})),x,z,ry)}else set6(Q6.once('tp0'+q,()=>Q6.tepee({q:10+q,r:2.2+.1*q,h:3.8+.12*q,lit:q===2})),x,z,ry)}}
  {const o=fence;fence=function(x,z,rot,len){quiet6(o,null,[x,z,rot,len]);if(Math.hypot(x-L.shepherd.wx-22,z-L.shepherd.wz+6)<10){if(!L6.fold){L6.fold=1;const fx=L.shepherd.wx+22,fz=L.shepherd.wz-6;set6(Q6.wattle({r:9.2,gap:4}),fx,fz,Math.atan2(-10,-1))}return}
-  if(Math.hypot(x-42,z+144)<2)return;/* it stood across the road at Fernhold */const c=Math.cos(rot),s=Math.sin(rot);run6((L_,dy,q)=>Q6.rails({L:L_,dy,q}),[[x-c*len/2,z+s*len/2],[x+c*len/2,z-s*len/2]])}}
+  if(Math.hypot(x-42,z+144)<2)return;/* it stood across the road at Fernhold */const c=Math.cos(rot),s=Math.sin(rot);runR((L_,dy,q)=>Q6.rails({L:L_,dy,q}),[[x-c*len/2,z+s*len/2],[x+c*len/2,z-s*len/2]])}}
  {const o=wagon;wagon=function(x,z,rot){quiet6(o,null,[x,z,rot]);if(!near6b('drownroad',x,z,70))set6(Q6.wagon(),x,z,rot,near6b('hammerfall',x,z,60)?1.5:1)}}
  {const o=post;post=function(x,z){const n=FIRES.length,n8=COLL.length;quiet6(o,null,[x,z]);if(ST8&&near6b('stiltby',x,z,60)){FIRES.length=n;for(let i=n8;i<COLL.length;i++)KEEP6.delete(COLL[i]);return}let ry=0,kk=null;for(const k in L){const l=L[k];if(l.wx!==undefined&&Math.hypot(l.wx-x,l.wz-z)<60){ry=Math.atan2(-(l.wz-z),l.wx-x);kk=k;break}}const F=FIRES[n],y=y6(x,z);if(kk==='elderglade'){set6(Q6.elfLamp(),x,z,ry);if(F)Object.assign(F,{x:x+Math.cos(ry)*.95,y:y+2.9,z:z-Math.sin(ry)*.95});return}if(zone6(x,z)===4){set6(Q6.moorLamp(),x,z,h6(x,z,3)*.5);if(F)Object.assign(F,{x,y:y+4.5,z});return}lamp6(x,z,ry,F)}}
  {const o=fire;fire=function(x,z,big){const n8=COLL.length,f8=FIRES.length,m8=flames.length;quiet6(o,null,[x,z,big]);if(ST8&&near6b('stiltby',x,z,60)){FIRES.length=f8;while(flames.length>m8)scene.remove(flames.pop());CAMPF.pop();for(let i=n8;i<COLL.length;i++)KEEP6.delete(COLL[i]);return}if(near6b('stiltby',x,z,40)){Q6.add(Q6.hearth(0),x,1.14,z,0,1.2);return}set6(W7N&&zone6(x,z)===7?Q6.bFire(big?0:1):Q6.hearth(0),x,z,h6(x,z,8)*6.28,W7N&&zone6(x,z)===7?1:big?1.35:1);Q6.smokes.push([x,y6(x,z)+.8,z,7.5])}}
@@ -3819,7 +3821,7 @@ if(LANDS){const sv=seed;seed=13012;
  /* a rail fence from post to post over the ground, two rails */
  const fenceRun=wrapP6((p,x0,z0,x1,z1)=>{const len=Math.hypot(x1-x0,z1-z0);if(len<.5)return;const n=Math.max(1,Math.round(len/2.8)),ry=Math.atan2(x1-x0,z1-z0);let pv=null;
   for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t,y=hAt(x,z);p.push([GMK?GMPOST:BOX,M(x,y+(GMK?.58:.5),z,GMK?.17:.13,GMK?1.32:1.15,GMK?.17:.13,0,ry,0),vary(fwc,.1),7]);if(GMK)gmEdge(x,z);
-   if(pv)for(const hh of(GMK?[.36,.7]:[.48,.92])){const ll=Math.hypot(x-pv[0],z-pv[2]);p.push([GMK?GMRAIL:BOX,M((x+pv[0])/2,(y+pv[1])/2+hh,(z+pv[2])/2,GMK?.06:.07,GMK?.13:.09,ll+.1,-Math.atan2(y-pv[1],ll),ry,0),vary(fwc,.08),7]);if(GMK&&hh>.6)p.push([GMRAIL,M((x+pv[0])/2,(y+pv[1])/2+1.04,(z+pv[2])/2,.06,.13,ll+.1,-Math.atan2(y-pv[1],ll),ry,0),fwc.clone().multiplyScalar(.95),7])}pv=[x,y,z]}},(p,x0,z0,x1,z1)=>{if(W7N&&zone6(x0,z0)===7)return;run6((L_,dy,q)=>Q6.rails({L:L_,dy,q:q%9}),[[x0,z0],[x1,z1]],7)});
+   if(pv)for(const hh of(GMK?[.36,.7]:[.48,.92])){const ll=Math.hypot(x-pv[0],z-pv[2]);p.push([GMK?GMRAIL:BOX,M((x+pv[0])/2,(y+pv[1])/2+hh,(z+pv[2])/2,GMK?.06:.07,GMK?.13:.09,ll+.1,-Math.atan2(y-pv[1],ll),ry,0),vary(fwc,.08),7]);if(GMK&&hh>.6)p.push([GMRAIL,M((x+pv[0])/2,(y+pv[1])/2+1.04,(z+pv[2])/2,.06,.13,ll+.1,-Math.atan2(y-pv[1],ll),ry,0),fwc.clone().multiplyScalar(.95),7])}pv=[x,y,z]}},(p,x0,z0,x1,z1)=>{if(W7N&&zone6(x0,z0)===7)return;runR((L_,dy,q)=>Q6.rails({L:L_,dy,q:q%9}),[[x0,z0],[x1,z1]],7)});
  const stack=wrapP6((p,x,z,s)=>{const y=hAt(x,z);p.push([CY10,M(x,y+.42*s,z,.92*s,.84*s,.92*s),vary(cThatch,.05),9],[CN10,M(x,y+1.5*s,z,1.02*s,1.36*s,1.02*s),vary(cThatch,.05),9],[CY10,M(x,y+.86*s,z,.95*s,.07*s,.95*s),C('#8a6a30'),7]);COLL.push({x,z,r:.95*s})},(p,x,z,s)=>set6(Q6.rick(),x,z,h6(x,z,3)*6,.68*s));
  const bale=wrapP6((p,x,z,ry)=>{const y=hAt(x,z);p.push([CY10,M(x,y+.62,z,.65,1.2,.65,Math.PI/2,ry,0),vary(C('#d8b850'),.06),9]);COLL.push({x,z,r:.75})},(p,x,z,ry)=>{set6(Q6.bale(),x,z,ry);set6(Q6.bale(),x+Math.sin(ry)*.95,z+Math.cos(ry)*.95,ry+.12)});
  const farm=(k,n)=>{const l=L[k];if(!l||l.wx===undefined)return;const r0=RAD[k]||40;let made=0;
@@ -4580,7 +4582,7 @@ if(LANDS&&FLDQ&&GMK)for(const[ZI,ZSD,ZT]of[[1,16123,['aldmere','hollowbrook']],[
  /* post-and-rail fence over the ground: square posts, three rails */
  const fence=wrapP6((p,x0,z0,x1,z1,three)=>{const len=Math.hypot(x1-x0,z1-z0);if(len<.6)return;const n=Math.max(1,Math.round(len/2.6)),ry=Math.atan2(x1-x0,z1-z0);let pv=null;
   for(let i=0;i<=n;i++){const t=i/n,x=x0+(x1-x0)*t,z=z0+(z1-z0)*t,y=hAt(x,z);gmEdge(x,z);p.push([GMPOST,M(x,y+.58,z,.17,1.32,.17,0,ry+RR(-.1,.1),RR(-.04,.04)),vary(WDF[Math.floor(R()*3)],.07),7]);
-   if(pv)for(const hh of(three?[.36,.7,1.04]:[.46,.96])){const ll=Math.hypot(x-pv[0],z-pv[2]);p.push([GMRAIL,M((x+pv[0])/2,(y+pv[1])/2+hh,(z+pv[2])/2,.06,.13,ll+.12,-Math.atan2(y-pv[1],ll),ry,0),vary(WDF[Math.floor(R()*3)],.07),7])}pv=[x,y,z]}},(p,x0,z0,x1,z1,three)=>{if(W7N&&zone6(x0,z0)===7)return;run6((L_,dy,q)=>Q6.rails({L:L_,dy,q:q%9,three:three===true}),[[x0,z0],[x1,z1]],7)});
+   if(pv)for(const hh of(three?[.36,.7,1.04]:[.46,.96])){const ll=Math.hypot(x-pv[0],z-pv[2]);p.push([GMRAIL,M((x+pv[0])/2,(y+pv[1])/2+hh,(z+pv[2])/2,.06,.13,ll+.12,-Math.atan2(y-pv[1],ll),ry,0),vary(WDF[Math.floor(R()*3)],.07),7])}pv=[x,y,z]}},(p,x0,z0,x1,z1,three)=>{if(W7N&&zone6(x0,z0)===7)return;runR((L_,dy,q)=>Q6.rails({L:L_,dy,q:q%9,three:three===true}),[[x0,z0],[x1,z1]],7)});
  /* a barred gate with a diagonal brace between two tall posts, shut or a little open */
  const gate=wrap6((x,z,ry)=>{const wd=vary(WDF[1],.06),q=[],lf=[];for(const e of[-1,1])q.push([BOX,M(e*1.55,.78,0,.2,1.66,.2),WDK,7]);
   for(let k=0;k<4;k++)lf.push([BOX,M(1.42,.3+k*.27,0,2.84,.1,.06),wd,7]);lf.push([BOX,M(1.42,.7,0,3,.1,.06,0,0,.29),wd,7],[BOX,M(.06,.72,0,.12,1.1,.08),wd,7],[BOX,M(2.78,.72,0,.12,1.1,.08),wd,7]);
@@ -8225,7 +8227,7 @@ function npcBody(o){if(o.chr||o.oldBody||o.skel||o.robe||o.mann||o.sent||o.npcOl
 function chrReady(k){try{
  if(player&&player.userData.chrWait===k){const p_=player.position.clone(),r_=player.rotation.y;scene.remove(player);player=figure(playerLook(),false,playerMat,CB.vis);player.position.copy(p_);player.rotation.y=r_;scene.add(player);mePrt()}
  if(PV.on&&PV.fig&&PV.fig.userData.chrWait===k&&PV.lastL)preview(PV.lastL[0],PV.lastL[1],PV.lastL[2]);
- if(CV.fig&&CV.fig.userData.chrWait===k){CV.key=null;if(CV.on&&CV.cv.parentNode)charOn(CV.cv.parentNode)}
+ if(CV.fig&&CV.fig.userData.chrWait===k){CV.key=null;if(CV.on&&CV.cv.parentNode)charOn(CV.cv.parentNode,CV.src,CV.vw)}
  for(const e of MP.P.values())if(e.fig&&e.fig.userData.chrWait===k)e.need=1;
  for(const f of folk){const m=f.m;if(m&&m.userData.chrWait===k){const n=figure(m.userData.look||{},false,undefined,undefined,1);n.userData.look=m.userData.look;n.position.copy(m.position);n.rotation.y=m.rotation.y;n.visible=m.visible;scene.remove(m);if(m.userData.lo){scene.remove(m.userData.lo)}scene.add(n);f.m=n}}
  for(const q in npcFig){const f=npcFig[q];if(f&&f.userData.chrWait===k){scene.remove(f);if(f.userData.lo)scene.remove(f.userData.lo);if(f.userData.tag)f.userData.tag.el.remove();delete npcFig[q]}}
@@ -11568,7 +11570,7 @@ const hrWait=o=>heroSt(o.chr)<2?o.chr:arMiss(o)||o.chr;
 /* the file a piece's picture waits for */
 function arIco(sl,q){if(typeof LP5==='undefined'||!LP5.load)return null;const z=lp2PieceZ(sl,q),d=z&&LP2KITS[z][sl],f=d&&d.x&&LP5.file(d.x,sl);if(f&&(LP5.ST[f]||0)<2){LP5.load(f);return f}return null}
 let ARLK=null;const PICW={};/* the outfit waited for (the old one stays on till then), the pictures waited for */
-function arReady(f){const k='ar_'+f;chrReady(k);if(ARLK===k){ARLK=null;wearNow()}const L=PICW[f];if(L){delete PICW[f];for(const a of L)if(!PICQ.some(x=>x[2]===a[2]))PICQ.push(a);if(!PICQ.t)PICQ.t=setTimeout(picRun,16)}if(CV.on&&CV.mode==='item'&&CV.iw===f&&CV.il){CV.ik=null;try{itemOn(...CV.il)}catch(e){}}}
+function arReady(f){const k='ar_'+f;chrReady(k);if(ARLK===k){ARLK=null;wearNow()}if(CV.wait===k){CV.wait=null;if(CV.on&&CV.cv.parentNode)charOn(CV.cv.parentNode,CV.src,CV.vw)}const L=PICW[f];if(L){delete PICW[f];for(const a of L)if(!PICQ.some(x=>x[2]===a[2]))PICQ.push(a);if(!PICQ.t)PICQ.t=setTimeout(picRun,16)}if(CV.on&&CV.mode==='item'&&CV.iw===f&&CV.il){CV.ik=null;try{itemOn(...CV.il)}catch(e){}}}
 if(typeof LP5!=='undefined'&&LP5.load)LP5.on=arReady;
 function wearNow(){if(!player)return;try{const o=playerLook();if(heroOn(o)&&heroSt(o.chr)===3&&!player.userData.chrWait){const k=arMiss(o);if(k){ARLK=k;return}}}catch(e){}scene.remove(player);player=safeFig(playerLook(),false,playerMat,CB.vis);scene.add(player);try{mePrt()}catch(e){ERRBOX('portrait: '+e.message)}}
 function lp2Geo(o){if(heroOn(o)){const st=heroSt(o.chr);if(st<2){heroLoad(o.chr);arMiss(o);return heroBlank()}if(st===3&&arMiss(o))return heroBlank();if(st===3)try{return heroGeo(o)}catch(e){console.warn('hero',o.chr,e)}}
@@ -12972,7 +12974,7 @@ function defLook(a,fem){if(!ANCLOOK[a])a='man';const sk={hobbit:'#e6bf9e',elf:'#
  return{fem:!!fem,skin:sk,hair:hr,hs:fem?({dwarf:'braid'}[a]||'long'):({elf:'long',dwarf:'long'}[a]||'short'),bs:fem?0:({dwarf:4,man:2}[a]||0),eye:a==='elf'?'#7a8590':'#5a3a22',paint:null,scar:null,ht:1,bw:1,hw:1,eyeT:a==='elf'?'almond':'round',brow:a==='dwarf'?'heavy':a==='elf'?'thin':'straight',noseT:a==='dwarf'?'broad':a==='hobbit'?'button':'straight',mouth:'neutral',headT:a==='dwarf'?'square':a==='hobbit'?'round':'oval',sh:1,ws:1,hp:1,ms:1}}
 function playerLook(src){src=src||S;const a=ANCLOOK[src.anc]?src.anc:'man',c=CALLLOOK[src.call]?src.call:null,L_=Object.assign(defLook(a,a!=='dwarf'&&src.look&&src.look.fem),src.look||{},a==='dwarf'?{fem:false}:{}),am=src.arm||0,o={wpn:c?src.wpn:null,shield:c?src.shield:0,banner:c?src.banner:0,heavy:c&&am>=2?am:0,dual:c==='ranger'||c==='burglar'||(c==='champion'&&!!src.dual),bigsh:c?src.bigsh:0,smsh:c?src.smsh:0,shf:c&&src.smsh?(c==='minstrel'?'#2f6b4f':c==='captain'?'#7a2620':null):null,bowBack:c==='ranger',cbow:RNG.ON&&(c==='guardian'||c==='champion'),lute:c==='minstrel',book:c==='loremaster',pl:1,javs:c==='warden'&&src.javs?1:0,rkc:c==='runekeeper'?(src.path==='flame'?'#ffa24a':'#9fe0ff'):null};
  Object.assign(o,c?CALLLOOK[c]:{tunic:'#6a6458',legs:'#3d3528'},ANCLOOK[a]);if(c){const p=Object.assign({},PAL[c],src.tint&&src.tint.me?{me:src.tint.me}:{},src.tint&&src.tint.le?{le:src.tint.le}:{});if(src.tint){o.wmetal=src.tint.wmetal;o.wwood=src.tint.wwood;o.shc=src.tint.shc;o.wst=src.tint.ws;o.bst=src.tint.bs;o.sst=src.tint.ss}if(o.cbow&&!o.bst)o.bst=o.wst;o.gear=Object.assign({lv:am,cls:c},p);o.tunic=c==='minstrel'?p.un:p.cl;o.sleeve=c==='minstrel'||c==='loremaster'?p.un:p.cl;o.legs=c==='ranger'?p.cl:p.un;o.boots=p.le;if(c==='loremaster'||c==='minstrel')o.sleeve=c==='minstrel'?p.un:p.cl}if(!LP)o.heavy=0;if(o.hood){o.hood=0;o.cowl=1}
- if(src.eqv&&LP){o.eqv=src.eqv;delete o.gear;o.heavy=0;for(const k of['tunic','cloak','hood','cowl','skirt','sleeve','legs','boots'])delete o[k];const q_=src.eqv.chest||src.eqv.back||src.eqv.sh;if(q_&&q_.d){o.shf='#'+C(q_.d).multiplyScalar(.86).getHexString();o.shr=q_.a||'#c9a24a'}}
+ if(src.eqv&&LP){if(window.LRW)LRW.kits(src.eqv);o.eqv=src.eqv;delete o.gear;o.heavy=0;for(const k of['tunic','cloak','hood','cowl','skirt','sleeve','legs','boots'])delete o[k];const q_=src.eqv.chest||src.eqv.back||src.eqv.sh;if(q_&&q_.d){o.shf='#'+C(q_.d).multiplyScalar(.86).getHexString();o.shr=q_.a||'#c9a24a'}}
  Object.assign(o,{fem:L_.fem,skin:L_.skin,hair:L_.hair,hs:L_.hs,bs:L_.bs,eye:L_.eye,paint:L_.paint,scar:L_.scar,hw:L_.hw,eyeT:L_.eyeT,brow:L_.brow,noseT:L_.noseT,mouth:L_.mouth,headT:L_.headT,sh:L_.sh,ws:L_.ws,hp:L_.hp,ms:L_.ms,ears:a==='elf'?'elf':null});
  o.anc=a;o.chr=CHRK(a,L_.fem);o.hx=hrPicks(a,L_.fem,L_.hd||hrOld(a,L_));o.chrH=L_.ht||1;o.chrW=L_.bw||1;o.h=(o.h||1)*(L_.ht||1)*(L_.fem&&!MHB?.96:1);o.w=(o.w||1)*(L_.bw||1)*(L_.fem&&!MHB?.91:1);return o}
 /* ---------- beasts: the same signed-distance meshing, for four-legged creatures and spiders ---------- */
@@ -15429,7 +15431,7 @@ function mvEv(k,o){const u=player&&player.userData;if(!MVD||!u||!u.lp||!MVD.c[k]
  if(k==='kd'){const nw=performance.now();if(nw<MVS.kdU)return false;MVS.kdU=nw+4000;CB.atk=null;CB.queue=false}
  MVS.ev=Object.assign({k,t:0,sp:1,late:0},MVEV[k],o||{});return true}
 /* while a knock-down or a fall holds the hero */
-function mvLock(){const e=MVS.ev;return !!(e&&e.lock&&e.t<e.lockT)}
+function mvLock(){if(LRH_&&LRH_.up)return true;const e=MVS.ev;return !!(e&&e.lock&&e.t<e.lockT)}
 /* a swing of the combo gets its clip; the hero's own slide to the foe is shortened by the ground the swing covers */
 function mvAtk(a,tg){const u=player&&player.userData;const du_=dualNow();if(!MVD||!u||!u.lp||!MVONE[S.wpn]||(du_&&!MV4.ON)||spearK())return;const k=(du_?MVKD:MVK)[a.step],cl=k&&MVD.c[k];if(!cl)return;
  a.mvk=k;const C=mvBody(u);a.slide=Math.max(0,(tg?a.slide:0)-cl.tv*(C?C.sc:1)*(player.scale.x||1))}
@@ -18582,17 +18584,19 @@ function cvInit(){const cv=document.createElement('canvas');cv.className='chcv';
  cv.addEventListener('pointerdown',e=>{CV.drag=[e.pointerId,e.clientX];cv.setPointerCapture(e.pointerId)});
  cv.addEventListener('pointermove',e=>{if(CV.drag&&e.pointerId===CV.drag[0]){CV.trot+=(e.clientX-CV.drag[1])*.012;CV.drag[1]=e.clientX}});
  ['pointerup','pointercancel'].forEach(n=>cv.addEventListener(n,()=>CV.drag=null))}
-function charOn(holder){if(!CV.r)cvInit();holder.prepend(CV.cv);CV.mode='char';if(CV.fig)CV.fig.visible=true;CV.sh.visible=true;if(CV.im)CV.im.visible=false;const L_=playerLook(),key=JSON.stringify(L_);
- if(key!==CV.key){CV.key=key;if(CV.fig){CV.scene.remove(CV.fig);CV.fig.traverse(m=>{if(m.geometry)m.geometry.dispose()})}CV.fig=figure(L_,false,CV.mat,true);CV.scene.add(CV.fig);CV.lh=L_.h||1;CV.sh.scale.setScalar((L_.w||1)*CV.lh);CV.box=null}
+function charOn(holder,src,vw){if(!CV.r)cvInit();holder.prepend(CV.cv);CV.mode='char';CV.src=src||null;CV.vw=vw=vw||null;if(vw&&vw.room&&!CV.room)try{CV.scene.add(CV.room=vw.room(T))}catch(e){vw.room=null}if(CV.fig)CV.fig.visible=true;CV.sh.visible=true;if(CV.im)CV.im.visible=false;const L_=playerLook(CV.src||undefined);if(vw&&vw.bare)Object.assign(L_,{wpn:null,shield:0,banner:0,dual:0,bowBack:false,cbow:false,lute:false,book:false,javs:0,rkc:null});const key=JSON.stringify(L_),wt=key!==CV.key&&CV.fig&&!CV.fig.userData.chrWait&&heroOn(L_)&&heroSt(L_.chr)===3?arMiss(L_):null;CV.wait=wt;holder.classList.toggle('busy',!!wt);
+ if(!wt&&key!==CV.key){CV.key=key;if(CV.fig){CV.scene.remove(CV.fig);CV.fig.traverse(m=>{if(m.geometry)m.geometry.dispose()})}CV.fig=figure(L_,false,CV.mat,!(vw&&vw.bare));CV.scene.add(CV.fig);CV.lh=L_.h||1;CV.sh.scale.setScalar((L_.w||1)*CV.lh);CV.box=null}
  CV.on=true;if(!CV.raf)CV.raf=requestAnimationFrame(cvLoop)}
 function charOff(){CV.on=false}
 function cvLoop(now){if(!CV.on||!CV.cv.isConnected||!CV.cv.offsetParent){CV.raf=0;CV.on=false;return}CV.raf=requestAnimationFrame(cvLoop);
+ if(CV.room)CV.room.visible=CV.mode==='char'&&!!(CV.vw&&CV.vw.room);
  const w=CV.cv.clientWidth,h=CV.cv.clientHeight;if(w!==CV.w||h!==CV.h){CV.w=w;CV.h=h;CV.r.setPixelRatio(Math.min(devicePixelRatio||1,2));CV.r.setSize(w,h,false);CV.cam.aspect=w/h;CV.cam.updateProjectionMatrix()}
+ if(CV.mode==='horse'){LRH_.view(CV,now);return}
  if(CV.mode==='item'){if(CV.im){const z=CV.im.userData.sz,e=.24,tn=Math.tan(CV.cam.fov*Math.PI/360),R=Math.max(z.x,z.y,z.z)*.56,d=R/tn/Math.min(1,CV.cam.aspect)+R*.6;CV.cam.position.set(0,Math.sin(e)*d,Math.cos(e)*d);CV.cam.lookAt(0,0,0);if(!CV.drag)CV.trot+=.01;CV.rot=lerp(CV.rot,CV.trot,.15);CV.im.children[0].rotation.y=CV.rot}CV.r.render(CV.scene,CV.cam);return}
  if(!CV.box||CV.box.n<3){const b=new T.Box3().setFromObject(CV.fig);if(isFinite(b.max.y)&&b.max.y>.3)CV.box={top:Math.min(b.max.y,(CV.lh||1)*2.25),r:Math.min(Math.max(-b.min.x,b.max.x,-b.min.z,b.max.z),.9),n:(CV.box?CV.box.n:0)+1}}
- const bx=CV.box||{top:1.85*CV.lh,r:.55},tan=Math.tan(CV.cam.fov*Math.PI/360),V=bx.top*.535,dist=Math.max(V/tan,(bx.r*1.08)/(tan*CV.cam.aspect))+bx.r*.5;CV.cam.position.set(0,bx.top*.53,dist);CV.cam.lookAt(0,bx.top*.49,0);
- if(!CV.drag)CV.trot+=.004;CV.rot=lerp(CV.rot,CV.trot,.15);const u=CV.fig.userData,t=now*.001,b=Math.sin(t*1.6);CV.fig.rotation.y=CV.rot;
- if(u.armL){u.armL.rotation.x=.04*b;u.armR.rotation.x=-.04*b-.5;u.armL.rotation.z=-.08-(u.shieldH?0:.04);u.armR.rotation.z=.08;const pdt=Math.min(.05,(now-(CV.last||now))/1000);CV.last=now;u.agg=0;syncRig(CV.fig,pdt,0,0,1)}
+ const bx=CV.box||{top:1.85*CV.lh,r:.55},tan=Math.tan(CV.cam.fov*Math.PI/360),V=bx.top*.535,dist=Math.max(V/tan,(bx.r*1.08)/(tan*CV.cam.aspect))+bx.r*.5,vw=CV.vw,zn=vw&&vw.z||[1,.49],zz=CV.zz=CV.zz&&vw?[lerp(CV.zz[0],zn[0],.14),lerp(CV.zz[1],zn[1],.14)]:zn;CV.cam.position.set(0,bx.top*(zz[1]+.04/zz[0]),dist/zz[0]);CV.cam.lookAt(0,bx.top*zz[1],0);
+ if(!CV.drag&&!(vw&&vw.still))CV.trot+=.004;CV.rot=lerp(CV.rot,CV.trot,.15);const u=CV.fig.userData,t=now*.001,b=Math.sin(t*1.6);CV.fig.rotation.y=CV.rot;
+ if(u.armL){u.armL.rotation.x=.04*b;u.armR.rotation.x=-.04*b-(vw&&vw.bare?0:.5);u.armL.rotation.z=-.08-(u.shieldH?0:.04);u.armR.rotation.z=vw&&vw.bare?.12:.08;const pdt=Math.min(.05,(now-(CV.last||now))/1000);CV.last=now;u.agg=0;syncRig(CV.fig,pdt,0,0,1)}
  CV.r.render(CV.scene,CV.cam)}
 /* portraits and the target frame */
 const PRT={},PRTW={},PRTQ=[],PRTG=new Uint8Array(256).map((_,i)=>Math.round(Math.pow(i/255,.4545)*255)),PRT0='data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7',prtRT=new T.WebGLRenderTarget(128,128),prtScene=new T.Scene(),prtCam=new T.PerspectiveCamera(30,1,.1,30),prtCv=document.createElement('canvas');prtCv.width=prtCv.height=128;
@@ -18713,7 +18717,7 @@ function preStep(now){if(!PREQ||paused)return;
  while(preK.length){const k=preK.shift(),n=shpKind(k).find(q=>!shpHas(q));if(!n)continue;preT=now;try{if(n[0]==='m')MOB3.build(n[1],null);else lp2Geo(n[2])}catch(e){}return}
  if(PREU.length){const k=PREU.shift();preT=now;try{PRTCB=()=>{};unitPrt(k)}catch(e){}PRTCB=null}}
 /* a footfall: the sound of the ground underfoot, and a puff of dust at a sprint off the road */
-function plStep(i,v){if(paused||!running)return;const kind=roadAt(px,pz);SFX.step(!kind,hAt(px,pz)<.1,kind);if(v>11&&!kind)dust(px+Math.sin(face)*.2,pz+Math.cos(face)*.2,2,.28,.7)}
+function plStep(i,v){if(paused||!running||LRH_&&LRH_.up)return;const kind=roadAt(px,pz);SFX.step(!kind,hAt(px,pz)<.1,kind);if(v>11&&!kind)dust(px+Math.sin(face)*.2,pz+Math.cos(face)*.2,2,.28,.7)}
 let FRN=0,FRC=0;/* ---------- v11.19 (MP): other players in the same world ----------
    The room is everyone who has the game open in Claude right now. Each sends, about 12 times a second, where their hero is and the pose of every
    bone, which gear shows and the bow's string; and when it changes, their look, name and level. Each draws the others from that, a little behind
@@ -19025,7 +19029,7 @@ function frameStep(now){
   if(paused){mvx=mvz=0}else if(forced){const k=Math.min(1,cdt*22);mvx+=ex*k;mvz+=ez*k}
   else if(el>1e-4){const s0=Math.hypot(mvx,mvz),brake=mvx*tx+mvz*tz<0||Math.hypot(tx,tz)<s0-.01,k=Math.min(1,(brake?60:38)*cdt/el);mvx+=ex*k;mvz+=ez*k}}
  const spd=Math.hypot(mvx,mvz);vel=spd;
- if(!paused&&spd>.03){
+ if(LRH_&&LRH_.up){if(!paused){hsClock(LRH_.step(cdt,mx,mz),cdt);vel=LRH_.v}}else if(!paused&&spd>.03){
   const h0=hAt(px,pz),kind=roadAt(px,pz),ux=mvx/spd,uz=mvz/spd;let sp=spd;
   const gr=(hAt(px+ux*1.2,pz+uz*1.2)-h0)/1.2;if(gr>.35&&!(pre&&pre.f))sp*=1-Math.min(.5,gr-.35)*.8;
   let nx=px+ux*sp*cdt,nz=pz+uz*sp*cdt;
@@ -19042,7 +19046,7 @@ function frameStep(now){
  if(!paused&&mag<=.12&&prevMag>.12&&spd>12&&!CB.atk&&!(CB.dodge>0)){CB.skid=.32;dust(px+Math.sin(face)*.35,pz+Math.cos(face)*.35,5,.4,1.2)}prevMag=mag;CB.skid=Math.max(0,(CB.skid||0)-dt);
  const run=moved>0&&!(pre&&pre.f)?Math.min(1,vel/8):0,amp=moved>0&&!(pre&&pre.f)?.55+.5*run:0,u=player.userData,s=Math.sin(walkPh);
  for(const[k,v]of[['legL',s],['legR',-s],['armL',-.08*run],['armR',-.08*run]])if(!(k[0]==='a'&&(u.ovT||k==='armR'&&u.ovTR)))u[k].rotation.x=lerp(u[k].rotation.x,k[0]==='a'?v:v*amp,.35);
- runLean=lerp(runLean,run*.2+.1*(CB.sprW||0),.15);CB.kick=Math.max(0,(CB.kick||0)-dt*5);{const fv=58+7*run+6*(CB.sprW||0)-2.6*CB.kick;if(Math.abs(cam.fov-fv)>.05){cam.fov=lerp(cam.fov,fv,CB.kick>0?.35:.08);cam.updateProjectionMatrix()}}
+ runLean=lerp(runLean,run*.2+.1*(CB.sprW||0),.15);CB.kick=Math.max(0,(CB.kick||0)-dt*5);{const fv=58+7*run+6*(CB.sprW||0)-2.6*CB.kick+(LRH_?LRH_.fov:0);if(Math.abs(cam.fov-fv)>.05){cam.fov=lerp(cam.fov,fv,CB.kick>0?.35:.08);cam.updateProjectionMatrix()}}
  HA.step(cdt,mag);BW.tick(cdt);const pose=cbPose(cdt);
  {const t_=CB.target;player.userData.lk=t_&&!t_.gone&&t_.st!=='dead'?[t_.x,t_.z]:null}
  /* the body turns toward where it is going on a spring: it eases into the turn and out of it, quicker when striking or rolling */
@@ -19050,13 +19054,13 @@ function frameStep(now){
  /* the body's weight goes with the change of speed: it tips forward as it sets off and back as it brakes */
  if(cdt>0){const aF=((mvx-pmx)*Math.sin(faceV)+(mvz-pmz)*Math.cos(faceV))/cdt;accL+=(Math.max(-.13,Math.min(.11,aF*.003))-accL)*Math.min(1,cdt*10);pmx=mvx;pmz=mvz}
  const gy=hAt(px,pz),kq_=1-MVS.w;player.position.set(px+Math.sin(faceV)*(pose[3]||0)*kq_,Math.max(gy,-.5)+pose[1]*kq_,pz+Math.cos(faceV)*(pose[3]||0)*kq_);player.rotation.order='YXZ';player.rotation.set((pose[2]+runLean*.12+accL)*kq_,faceV+pose[0]*kq_,0);
- {const u_=player.userData,A_=CB.atk;u_.blk=CB.block||CB.parryT>0?1:0;u_.air=CB.dodge>0||HA.air()||(A_&&!A_.cast&&!A_.mvk&&!A_.ha&&A_.step===2&&!spearK()&&A_.t/A_.dur>ATK[2].a+.06&&A_.t/A_.dur<ATK[2].b-.06)?1:0;u_.onStep=plStep;u_.lunge=A_&&A_.slide>0&&!A_.mvk?A_.slide:0;u_.atkS=A_?A_.step:0;u_.piv=CB.spin>0||HA.piv()?1:0}HW.pre(player);{const B_=player.userData.bones;if(B_&&B_.foreR){B_.foreR.rotation.y=B_.foreR.rotation.z=B_.foreL.rotation.y=B_.foreL.rotation.z=0}}syncRig(player,cdt,walkPh,amp);HA.pose0();atkStance(cdt);mvApply(cdt,mag);HA.pose(cdt);HA.roll(cdt);if(BW.ON)BW.pose(player,cdt);HW.lay(player,cdt);
+ {const u_=player.userData,A_=CB.atk;u_.blk=CB.block||CB.parryT>0?1:0;u_.air=CB.dodge>0||HA.air()||(A_&&!A_.cast&&!A_.mvk&&!A_.ha&&A_.step===2&&!spearK()&&A_.t/A_.dur>ATK[2].a+.06&&A_.t/A_.dur<ATK[2].b-.06)?1:0;u_.onStep=plStep;u_.lunge=A_&&A_.slide>0&&!A_.mvk?A_.slide:0;u_.atkS=A_?A_.step:0;u_.piv=CB.spin>0||HA.piv()?1:0}HW.pre(player);{const B_=player.userData.bones;if(B_&&B_.foreR){B_.foreR.rotation.y=B_.foreR.rotation.z=B_.foreL.rotation.y=B_.foreL.rotation.z=0}}syncRig(player,cdt,walkPh,amp);HA.pose0();atkStance(cdt);mvApply(cdt,mag);HA.pose(cdt);if(LRH_)LRH_.after(cdt);HA.roll(cdt);if(BW.ON)BW.pose(player,cdt);HW.lay(player,cdt);
  if(CB.list.length&&!paused)cbPost(cdt,now);if(!paused){allyUpd(cdt);trapUpd(cdt)}fxUpd(cdt);
  {const pm=pwMax(),pv=Math.round(CB.stam);if(pv!==hudPw){hudPw=pv;CST.style.width=pv/pm*100+'%';CST.nextSibling.textContent=pv+' / '+pm}if(S.hp!==hudHp){hudHp=S.hp;render()}}sbUpd();
  const fight=CB.on;
- if(fight&&look.id===null){let cx=0,cz=0,n=0;for(const e of CB.list)if(AGG[e.st]){cx+=e.x;cz+=e.z;n++}if(n){cx/=n;cz/=n;const cd=Math.hypot(cx-px,cz-pz);if(cd>1.5&&cd<25){let df=Math.atan2(px-cx,pz-cz)-yaw;df=Math.atan2(Math.sin(df),Math.cos(df));yaw+=df*Math.min(1,dt*1.3)}}}
- camD=lerp(camD,(fight?HA.cd||Math.max(dist,cam.aspect<1?9.5:8):dist)+1.3*(CB.sprW||0),Math.min(1,dt*3));
- const ty=Math.max(gy,-.5)+1.5*player.scale.y,pt=fight?Math.max(pitch,.3):pitch,cp=Math.cos(pt),so=.7*(1-Math.min(1,(camD-dist)/2));
+ const hsUp=!!LRH_&&LRH_.up;if(fight&&!hsUp&&look.id===null){let cx=0,cz=0,n=0;for(const e of CB.list)if(AGG[e.st]){cx+=e.x;cz+=e.z;n++}if(n){cx/=n;cz/=n;const cd=Math.hypot(cx-px,cz-pz);if(cd>1.5&&cd<25){let df=Math.atan2(px-cx,pz-cz)-yaw;df=Math.atan2(Math.sin(df),Math.cos(df));yaw+=df*Math.min(1,dt*1.3)}}}
+ camD=lerp(camD,(LRH_?LRH_.far:0)+(fight&&!hsUp?HA.cd||Math.max(dist,cam.aspect<1?9.5:8):dist)+1.3*(CB.sprW||0),Math.min(1,dt*3));
+ const ty=Math.max(gy,-.5)+1.5*player.scale.y+(LRH_?LRH_.cy:0),pt=(fight&&!hsUp?Math.max(pitch,.3):pitch)+(LRH_?LRH_.tilt:0),cp=Math.cos(pt),so=.7*(1-Math.min(1,(camD-dist)/2));
  let cd=camD,cx,cz,cy,ptD=pt,cpD=cp;if(DG.on)[ptD,cpD]=dgCamPitch(ty,pt,so,camD);for(;;){cx=px+Math.sin(yaw)*cpD*cd+Math.cos(yaw)*so;cz=pz+Math.cos(yaw)*cpD*cd-Math.sin(yaw)*so;cy=ty+Math.sin(ptD)*cd;let hit=false;if(!DG.on&&cd>1.6)for(let k_=1;k_<6;k_++){const t_=k_/6;if(hAt(px+(cx-px)*t_,pz+(cz-pz)*t_)>ty+(cy-ty)*t_-.3){hit=true;break}}if(cd>1.6&&!DG.on&&cy<hAt(cx,cz)+8)for(const c of PF3.on?bcAt(cx,cz):COLL)if(c.r>2&&Math.hypot(cx-c.x,cz-c.z)<c.r+.4){hit=true;break}if(!hit&&DG.on&&cd>1.6&&dgCamHit(px,ty,pz,cx,cy,cz))hit=true;if(!hit)break;cd-=.6}
  if(CB.shake>0){CB.shake=Math.max(0,CB.shake-dt*1.6);cx+=(Math.random()-.5)*CB.shake;cy+=(Math.random()-.5)*CB.shake;cz+=(Math.random()-.5)*CB.shake}
  cam.position.set(cx,cy,cz);const ch=hAt(cx,cz)+.5;if(cam.position.y<ch)cam.position.y=ch;if(cam.position.y<.4)cam.position.y=.4;HEROU.value.set(px,ty,pz);
@@ -20248,9 +20252,35 @@ function skrLeave(){if(SKM.busy||!(SKM.on||S.skr))return false;const D=SKM.D||{n
 
 requestAnimationFrame(frame);
 setQ(GFX.q);shpStart();
+/* ---------- your own horse (horse.js) ----------
+   What he may see and move of the world, and where he has a say in what the world does. */
+function hsClock(moved,dt){if(CB.on)return;if(moved>0){const w=WX[S.weather],kind=roadAt(px,pz);minAcc+=clockM()*moved*.61*w.t*((isNight()&&S.anc!=='elf')?1.2:1)*(S.trait==='map'?.9:1)*(S.anc==='rohir'&&kind===2?.85:1)*(kind?1:1.12)*LRH_.RULE.clock;if(minAcc>=6){const m=Math.floor(minAcc);minAcc-=m;hsSpot();walked(m,kind===2?'road':kind===1?'track':'wild')}}
+ else{idleAcc+=dt*.5*clockM();if(idleAcc>=3){idleAcc-=3;hsSpot();walked(3,null)}}}
+/* where he wakes when the game is opened again: never out in deep water, where he could not move without his horse */
+function hsSpot(){if(hAt(px,pz)>-.5){S.px=px;S.pz=pz}}
+function horseOn(holder){if(!CV.r)cvInit();holder.prepend(CV.cv);CV.mode='horse';if(CV.fig)CV.fig.visible=false;if(CV.im)CV.im.visible=false;CV.sh.visible=false;CV.on=true;if(!CV.raf)CV.raf=requestAnimationFrame(cvLoop);return CV}
+if(LRH_){
+ const HP={get x(){return px},set x(v){px=v},get z(){return pz},set z(v){pz=v},get yaw(){return yaw},set yaw(v){yaw=v},get pitch(){return pitch},set pitch(v){pitch=v},get face(){return face},set face(v){face=v},get faceV(){return faceV===null?face:faceV},set faceV(v){faceV=v;faceW=0},get zone(){return regOf(toM(px),toMy(pz))}};
+ LRH_.start({T,scene,cam,P:HP,CB,SFX,DG,SKM,L,RAD,RP,RAILS:HRAIL,MOBILE,WATER:0,hAt,roadAt,cgAt,dust,buzz,charMat,horseOn,player:()=>player,lookOf:()=>playerLook(),figure:o=>safeFig(o,false,playerMat,false),paused:()=>paused||loading||!running,looking:()=>look.id!==null,stick:()=>Math.hypot(joy.x,joy.y),speed:()=>vel,camD:()=>camD,held(){if(CB.stl)unstealth();CB.drawT=0;CB.atk=null;mvx=mvz=0;vel=0},zone:()=>HP.zone,
+  inTown(){const p=placeAt(px,pz,.92);return p!=='wild'&&!!(L[p].town||L[p].safe)},out:(x,z)=>x<WX0+50||x>WX1-30||z<ZN+40||z>ZS-30,
+  people(){const o=[];for(const k in npcFig){const f=npcFig[k];if(f.visible)o.push([f.position.x,f.position.z])}for(const f of folk)if(f.vis&&f.m)o.push([f.m.position.x,f.m.position.z]);return o},
+  mask:u=>typeof mpMask==='function'?mpMask(u):0,under:(x,z)=>(typeof DK6!=='undefined'&&DK6.at&&DK6.at(x,z)>.2)?'boards':roadAt(x,z)?'road':'grass',moves:()=>MVD?{c:MVD.c,fps:MVD.fps,ds:MVD.ds,hipH:MVD.hipH,bones:MVB}:(mvLoad(),null),free(x,z){const q=clearSpot(x,z,.9,0,14);return q}});
+ {const o=hurtMe;hurtMe=function(e,ranged){const h=S.hp;o(e,ranged);if(LRH_.up&&S.hp<h)LRH_.hit(e,h-S.hp)}}
+ {const o=tapAt;tapAt=function(x,y){const m=CB.man;CB.man=null;o(x,y);if(CB.man)LRH_.tapped(CB.man);else CB.man=m}}
+ {const o=setCtx,w=q=>q&&[q[0],()=>LRH_.off(q[1])];setCtx=function(a,b){if(LRH_.riding)o(w(a),w(b));else o(a,b)}}/* speaking, gathering, going in: he gets off first */
+ {const o=wearNow;wearNow=function(){o();LRH_.dirty()}}
+ {const o=pushOut;pushOut=function(x,z,rad){const q=o(x,z,rad);return x>9000?q:LRH_.body(q[0],q[1],rad)||q}}
+ {const o=dgEnter;dgEnter=function(id){if(LRH_.up)LRH_.drop();return o(id)}}
+ {const o=skrEnter;skrEnter=function(D,host){if(LRH_.up)LRH_.drop();const q=o(D,host);if(q!==false)LRH_.moved();return q}}
+ {const o=mvFall;mvFall=function(cb){if(LRH_.up)LRH_.drop();return o(cb)}}
+ /* the other players see him on his horse, and he sees theirs */
+ if(typeof mpSend4==='function'&&typeof mpRecv4==='function'){const a=mpPoseEnc,b=mpSend4,c=mpRecv4,d=mpPose,f=mpHide,g=mpDrop,i=mpBuild;mpPoseEnc=function(q){return a(q===player&&LRH_.seat()||q)};mpSend4=function(p){b(p);LRH_.tell(p)};mpRecv4=function(e,P){c(e,P);LRH_.heard(e,P.hs)};mpPose=function(e,now){d(e,now);LRH_.other(e,now-e.off-MP.delay)};mpHide=function(e){f(e);LRH_.gone(e)};mpDrop=function(e){LRH_.gone(e,1);g(e)};mpBuild=function(e){LRH_.down(e);i(e);LRH_.born(e)}}
+ {const o=mmDraw;mmDraw=function(){o();const q=!DG.on&&LRH_.at();if(!q)return;const g=MMX,R=116,s=.95,c=Math.cos(yaw),n=Math.sin(yaw),dx=(q[0]-px)*s,dz=(q[1]-pz)*s;let a=dx*c-dz*n,b=dx*n+dz*c;const d=Math.hypot(a,b),m=R-13;if(d>m){a*=m/d;b*=m/d}g.save();g.setTransform(MMK,0,0,MMK,0,0);g.translate(R+a,R+b);LRH_.mark(g);g.restore()}}
+}
+
 BSTEP('ready');
-return{frames:()=>FRC,safe:()=>SAFE,buzz,mobile:()=>MOBILE,
- preview,lookOf:playerLook,defLook,HRO,HRF,hrPicks,hrOld,heroFor(s){try{const o=playerLook(s);if(heroOn(o)){heroLoad(o.chr);arMiss(o)}}catch(e){}},heroTone(a,fem,k){return HRT[CHRK(a,fem)][{skin:0,hair:1,eye:2}[k]]},previewOff(){PV.on=false},charOn,charOff,pieceIco,pieceKey,pieceShot,itemOn,wpnOn,wpnObj,wpnShot,wpnIco,charRot(d){CV.trot+=d},
+return{horseOn,frames:()=>FRC,safe:()=>SAFE,buzz,mobile:()=>MOBILE,
+ preview,lookOf:playerLook,defLook,HRO,HRF,hrPicks,hrOld,heroFor(s){try{const o=playerLook(s);if(heroOn(o)){heroLoad(o.chr);arMiss(o)}}catch(e){}},heroTone(a,fem,k){return HRT[CHRK(a,fem)][{skin:0,hair:1,eye:2}[k]]},previewOff(){PV.on=false},charOn,charOff,charTurn(a){const p=Math.PI*2;CV.trot=a+p*Math.round((CV.trot-a)/p)},pieceIco,pieceKey,pieceShot,itemOn,wpnOn,wpnObj,wpnShot,wpnIco,charRot(d){CV.trot+=d},
  start(){if(SKM.on||SKM.ms.length)skrTear();PV.on=false;warm();cam.clearViewOffset();if(player)scene.remove(player);clearFoes();player=safeFig(playerLook(),false,playerMat);scene.add(player);CB.armed=false;CB.vis=false;CB.drw=null;CB.bufA=CB.bufD=0;CB.stam=pwMax();hudPw=hudHp=-1;mePrt();
   if(S.skr){if(S.skr.rx!==undefined){S.px=S.skr.rx;S.pz=S.skr.rz}if(S.skr.rl)S.loc=S.skr.rl;delete S.skr}if(!L[S.loc]||!L[S.loc].wx)S.loc='aldmere';if(S.px===undefined){const l=L[S.loc];if(S.fresh&&S.loc==='aldmere'&&NPC.brannoc){const N=NPC.brannoc,bx=l.wx+N.dx,bz=l.wz+N.dz;S.px=bx+3;S.pz=bz-6;face=Math.atan2(bx-S.px,bz-S.pz);yaw=Math.atan2(-(bx-S.px),-(bz-S.pz))}else{S.px=l.wx+9;S.pz=l.wz+11}}delete S.fresh;px=S.px;pz=S.pz;/* v10.47: a save made where something now stands wakes the traveller beside it */if(px<9000&&obsD(px,pz)<.6){let b_=null;for(let r=1;r<=24&&!b_;r++)for(let i=0;i<16;i++){const a=i/16*6.283+r*.3,x=px+Math.cos(a)*r,z=pz+Math.sin(a)*r;if(obsD(x,z)>1){b_=[x,z];break}}if(b_){px=S.px=b_[0];pz=S.pz=b_[1]}}curPlace=placeAt(px,pz);S.loc=curPlace;running=true;RUN0=performance.now();paused=false;resize();updGrass(px,pz);updNPC();propUpd();
   S.hpBuff=1;recalc();CB.cds=Array(16).fill(0);CB.dmgB=0;CB.hpBT=0;CB.regU=0;CB.undyU=0;CB.critU=0;CB.feralU=0;CB.hasteU=0;CB.cheapU=0;CB.drU=0;dropBanner();sbSetup();allyRestore()},
@@ -20281,3 +20311,5 @@ return{frames:()=>FRC,safe:()=>SAFE,buzz,mobile:()=>MOBILE,
  const gy=hAt(px,pz),a_=face+(o.ca===undefined?Math.PI/2:o.ca),d_=o.cd||3.4,y=Math.max(gy,-.5)+(o.ch||.9)*player.scale.y;cam.position.set(px+Math.sin(a_)*d_,y+(o.cy||.2),pz+Math.cos(a_)*d_);cam.lookAt(px,y,pz);cam.fov=o.fov||40;cam.updateProjectionMatrix();
  renderer.render(scene,cam);return pose},cbPose,atkStance,tipOf,TRLS,ringUpd,tgtUpd,TMARK:()=>TMARK,player:()=>player,figure,syncRig,looks:()=>({LOOK,FOEL,ANCLOOK}),MHB:()=>MHB,SNB:()=>SNB,CHR:()=>CHR,CHRW:()=>CHRW,chrLoad,mhW,mhBody,view(k,dx,dz,p,d,yw){px=L[k].wx+dx;pz=L[k].wz+dz;yaw=yw===undefined?Math.atan2(dx,dz):yw;pitch=p===undefined?.25:p;dist=d||6.5},hAt,TERU:()=>TERU,quadModel,birdModel,slugModel,charMat,syncQuad,QS:()=>QS,FOEL:()=>FOEL}
 }})();
+/* a journey, home, a new place: his horse comes along */
+if(window.LRH)for(const k of['tele','teleport']){const f=W3[k];W3[k]=(...a)=>{const q=f(...a);LRH.moved();return q}}

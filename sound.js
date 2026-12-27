@@ -787,7 +787,7 @@ const API={
  war:()=>warOn,setWar(v){warOn=!!v;try{localStorage.setItem('lr_war',warOn?'1':'0')}catch(e){}return warOn},
  music:()=>musOn,toggleMusic(){musOn=!musOn;try{localStorage.setItem('lr_mus',musOn?'1':'0')}catch(e){}return musOn},
  on:()=>on,toggle(){on=!on;try{localStorage.setItem('lr_snd',on?'1':'0')}catch(e){}applyVol();return on},
- vol:()=>Object.assign({},VOL),
+ own:()=>ac?{ctx:ac,out:sfxG,on}:null, wear(k){if(!ac||!on)return null;if(k==='metal')rs('mail',.2,{wet:0,vr:.05});return{ctx:ac,out:sfxG}}, vol:()=>Object.assign({},VOL),
  setVol(k,v){VOL[k]=Math.max(0,Math.min(1,v));if(k==='master'&&v>0&&!on){on=true;try{localStorage.setItem('lr_snd','1')}catch(e){}}if(k==='music'&&v>0&&!musOn){musOn=true;try{localStorage.setItem('lr_mus','1')}catch(e){}}try{localStorage.setItem('lr_vol',JSON.stringify(VOL))}catch(e){}applyVol()},
  sample(k){init();if(!ac||!on)return;if(k==='amb'){BUS=ambG;bird();BUS=null}else if(k==='music'){const g=ac.createGain();g.gain.value=.41*VOL.music;g.connect(DK);BUS=g;rs('mpv',1,{wet:0,vr:0,pan:0});BUS=null}else rs('clash',.5,{wet:.3})},
  step(soft,wet,kind){if(!ac||!on||now()-lastStep<.12)return;lastStep=now();const e=lastE||{},rg=e.reg|0,k=wet?'stW':rg===5||e.w==='snow'?'stN':kind===2?(e.town?'stS':'stR'):kind?'stD':({1:'stG',2:'stD',3:'stR',4:'stD',6:'stW',7:'stG',8:'stD'})[rg]||'stG';
