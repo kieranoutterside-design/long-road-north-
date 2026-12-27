@@ -1,0 +1,106 @@
+The Long Road North - recorded sounds (sfx/)
+
+Every clip was cut from the recordings below: trimmed, levelled, mixed down to mono and saved as MP3 (96 kbps). The clips are packed
+into sfx/rec0.mp3 (blows and shots), sfx/rec1.mp3 (spells), sfx/rec2.mp3 (beasts), sfx/rec3.mp3 (footsteps, the menu tap and coins)
+and sfx/rec4.mp3 (birds, owls, frogs and crows); a name such as thunder_1 below is the first take of the thunder bank (its place in the
+file is listed in sound.js). sfx/rec5.mp3 (80 kbps) holds six seamless loops - windL, windH, rainL, rainH, crick and songs - each a
+stretch of one recording whose end is cross-faded into its start.
+Nothing else was changed. CC0 works need no credit; it is given anyway. The JC Sounds clips are CC BY 4.0 and are credited as the licence asks.
+
+== CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) ==
+JC Sounds - Fantasy SFX Pack Vol 1, OpenGameArt.org: https://opengameart.org/content/jc-sounds-fantasy-sfx-pack-vol-1
+  (changed: trimmed, levelled, mono, MP3). Used in: arrHit_1, arrHit_2, bowD_1, bowD_2, bow_4, bow_5, breath_1, dark_1, fireB_1, fireCast_3, fireHit_5, frost_1, heal_1, heal_2, hitMH_1, hitMH_2, hitMH_3, hitM_1, hitM_2, hitM_3, hitM_4, iceB_1, iceCast_1, iceCast_2, iceCast_3, iceHit_1, iceHit_2, iceHit_3, light_1, light_2, smoke_1, swH_1, swH_2, swH_3, swK_1, swK_2, swK_3, swL_1, swL_2, swL_3, ward_1, zapB_1, zapCast_1, zapCast_2, zapCast_3, zapHit_1, zapHit_2, zapHit_3
+
+== CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) ==
+rubberduck - 80 CC0 RPG SFX, 80 CC0 creature SFX, 80 CC0 creature SFX #2, 100 CC0 metal and wood SFX, OpenGameArt.org: https://opengameart.org/content/cc0-audio-uploader-rubberduck
+  Used in: bear_3, dark_2, gobD_1, gobD_2, mail_1, mail_2, mail_3, man_1, man_2, man_3, man_4, orc_1, orc_2, orc_3, orc_4, rock_3, rock_4, spider_1, spider_2, spider_3, spider_4, troll_1, troll_2, troll_3, wolfA_4, wolfD_1, wolfD_2, wolfH_1, wood_1, wood_2, wood_3, wood_4, coin_2
+StarNinjas - 20 Sword Sound Effects (Attacks and Clashes), OpenGameArt.org: https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+  Used in: clash_1, clash_2, clash_3, clash_4
+artisticdude - RPG Sound Pack, OpenGameArt.org: https://opengameart.org/content/rpg-sound-pack
+  Used in: orc_5, spiderA_1, spiderA_2, spiderA_3, troll_4, troll_5, wight_1, wight_2, wight_3, wight_4, ui_1, ui_2, ui_3, coin_1, coin_3
+Freesound.org (each sound marked CC0 by its author):
+  "Acid Bubbling.wav" by spookymodem - https://freesound.org/people/spookymodem/sounds/202094/ - used in poison_1
+  "Dog snarl (Self-made)" by deleted_user_3424813 - https://freesound.org/people/deleted_user_3424813/sounds/190595/ - used in wolfA_1
+  "Pig - Grunt 1 - 96kHz.wav" by JarredGibb - https://freesound.org/people/JarredGibb/sounds/233169/ - used in boar_1
+  "Beast Snarling" by Christopherderp - https://freesound.org/people/Christopherderp/sounds/342204/ - used in wolfG_1
+  "Crow Caw" by Jofae - https://freesound.org/people/Jofae/sounds/361470/ - used in crow_1
+  "Roar.wav" by waxsocks - https://freesound.org/people/waxsocks/sounds/410343/ - used in bear_1
+  "Barking 4.wav" by Mrthenoronha - https://freesound.org/people/Mrthenoronha/sounds/420447/ - used in wolfA_3
+  "Barking 1.wav" by Mrthenoronha - https://freesound.org/people/Mrthenoronha/sounds/420450/ - used in wolfA_2
+  "Goblin Snarl" by qubodup - https://freesound.org/people/qubodup/sounds/442815/ - used in gob_1
+  "Goblin Scream" by qubodup - https://freesound.org/people/qubodup/sounds/442816/ - used in gob_2
+  "Goblin Growl" by qubodup - https://freesound.org/people/qubodup/sounds/442817/ - used in gob_3
+  "Pig Grunt" by qubodup - https://freesound.org/people/qubodup/sounds/442907/ - used in boar_2
+  "Zombie gargles" by Breviceps - https://freesound.org/people/Breviceps/sounds/445983/ - used in wight_5
+  "growl3.wav" by lendrick - https://freesound.org/people/lendrick/sounds/77634/ - used in bear_2
+  "Axe Slash 1" by smokebomb99 - https://freesound.org/people/smokebomb99/sounds/147290/ - used in swH_4
+  "Knife throw 2.aif" by kylepyke - https://freesound.org/people/kylepyke/sounds/196563/ - used in thunk_3
+  "axe chop into wood little debris.wav" by kyles - https://freesound.org/people/kyles/sounds/452554/ - used in thunk_2
+  "Knife thrust into wall" by NeoSpica - https://freesound.org/people/NeoSpica/sounds/504618/ - used in thunk_1
+  "Arrow Impact" by Twisted_Euphoria - https://freesound.org/people/Twisted_Euphoria/sounds/205938/ - used in arrHit_3
+  "Bow_release.wav" by PorkMuncher - https://freesound.org/people/PorkMuncher/sounds/263675/ - used in bow_2, bow_3
+  "Arrows Fly By" by DigPro120 - https://freesound.org/people/DigPro120/sounds/394004/ - used in volley_1, volley_2
+  "Longbow Release 2.wav" by saturdaysoundguy - https://freesound.org/people/saturdaysoundguy/sounds/394179/ - used in bow_1
+  "Body fall.wav" by DylanTheFish - https://freesound.org/people/DylanTheFish/sounds/417994/ - used in fall_1
+  "Body Fall Over.wav" by raubana - https://freesound.org/people/raubana/sounds/82027/ - used in fall_2
+  "Fire Crackling" by AntumDeluge - https://freesound.org/people/AntumDeluge/sounds/188038/ - used in burn_1, burn_2
+  "Short-Fireball-Woosh.flac" by wjl - https://freesound.org/people/wjl/sounds/267887/ - used in fireCast_1
+  "Fireball Explosion.wav" by Blankened - https://freesound.org/people/Blankened/sounds/431174/ - used in fireHit_1
+  "Fire Magic" by qubodup - https://freesound.org/people/qubodup/sounds/442872/ - used in fireCast_2
+  "Flamethrower" by LilMati - https://freesound.org/people/LilMati/sounds/459884/ - used in breath_2
+  "Fire Burst Flash" by Za-Games - https://freesound.org/people/Za-Games/sounds/539972/ - used in fireHit_2
+  "flame burst ignite bbq barbecue.flac" by kyles - https://freesound.org/people/kyles/sounds/637533/ - used in fireHit_4
+  "Fire Explosion" by qubodup - https://freesound.org/people/qubodup/sounds/855898/ - used in fireHit_3
+  "stabs.wav" by nicktermer - https://freesound.org/people/nicktermer/sounds/259542/ - used in hitF_1, hitF_2, hitF_3, hitF_4
+  "Bloody Blade.wav" by Kreastricon62 - https://freesound.org/people/Kreastricon62/sounds/323525/ - used in hitF_6
+  "Sword stab 2" by ihitokage - https://freesound.org/people/ihitokage/sounds/395373/ - used in hitF_5
+  "Hitting in a Face" by florianreichelt - https://freesound.org/people/florianreichelt/sounds/460509/ - used in hitB_1, hitB_2
+  "Face Punch, Body Impact, 4x" by Kinoton - https://freesound.org/people/Kinoton/sounds/503277/ - used in hitB_3, hitB_4
+  "war horn.wav" by adharca - https://freesound.org/people/adharca/sounds/539956/ - used in horn_1
+  "Break something (ice/glass/...)" by Aurelon - https://freesound.org/people/Aurelon/sounds/422633/ - used in iceHit_4
+  "ICEBrk_Break04_InMotionAudio_FREESampleSunday" by InMotionAudio - https://freesound.org/people/InMotionAudio/sounds/719973/ - used in iceHit_5
+  "Cinematic Rumble.flac" by qubodup - https://freesound.org/people/qubodup/sounds/184936/ - used in quake_1
+  "S020_Rock_Impact_Mono.wav" by Pól - https://freesound.org/people/Pól/sounds/385938/ - used in rock_1
+  "Concrete SMASH 2" by magnuswaker - https://freesound.org/people/magnuswaker/sounds/522099/ - used in rock_2
+  "Shield / sword hits.wav" by PixelsphereStudios - https://freesound.org/people/PixelsphereStudios/sounds/182112/ - used in shd_6, shd_7
+  "shield guard" by nekoninja - https://freesound.org/people/nekoninja/sounds/370203/ - used in shd_5
+  "Iron Hits.wav" by Mrthenoronha - https://freesound.org/people/Mrthenoronha/sounds/371353/ - used in shd_2, shd_3, shd_4
+  "SHIELDHIT1.wav" by fonografico - https://freesound.org/people/fonografico/sounds/636103/ - used in shd_1
+  "big thunder clap" by seth-m - https://freesound.org/people/seth-m/sounds/458015/ - used in thunder_4
+  "200817 Thunder, pretty close crack 4pm.flac" by TRP - https://freesound.org/people/TRP/sounds/567945/ - used in thunder_2
+  "Thunder big crack explosive close ms 77mel 190903.flac" by TRP - https://freesound.org/people/TRP/sounds/574412/ - used in thunder_3
+  "Closeup Thunder Strike 01" by loganzsound - https://freesound.org/people/loganzsound/sounds/840628/ - used in thunder_1
+  "Woosh (stick swung in the air)" by Dalesome - https://freesound.org/people/Dalesome/sounds/352719/ - used in swS_2
+  "Strong Melee Swing" by SypherZent - https://freesound.org/people/SypherZent/sounds/420670/ - used in swL_4
+  "Swinging staff whoosh (strong) 04.wav" by Nightflame - https://freesound.org/people/Nightflame/sounds/422513/ - used in swS_1
+  "Whoosh #1" by Kinoton - https://freesound.org/people/Kinoton/sounds/427823/ - used in swS_3
+  "wind_gust_short_sqeeeek.wav" by sqeeeek - https://freesound.org/people/sqeeeek/sounds/381853/ - used in gust_1
+  "Spark" by elliott.klein - https://freesound.org/people/elliott.klein/sounds/189630/ - used in zap_2
+  "highvoltagearc.wav" by Sclolex - https://freesound.org/people/Sclolex/sounds/210878/ - used in arc_1
+  "Taser/High Voltage discharge" by The_Chemical_Workshop - https://freesound.org/people/The_Chemical_Workshop/sounds/403252/ - used in zap_3, zap_4, zap_5
+  "Electric zap.wav" by michael_grinnell - https://freesound.org/people/michael_grinnell/sounds/512471/ - used in zap_1
+  "Hiking Boot Footsteps on Grass" by Fission9 - https://freesound.org/people/Fission9/sounds/521587/ - used in stG_1, stG_2, stG_3, stG_4, stG_5, stG_6
+  "Footsteps_6_Dirt_shoe.wav" by monte32 - https://freesound.org/people/monte32/sounds/353799/ - used in stD_1, stD_2, stD_3, stD_4, stD_5, stD_6
+  "Hiking Boot Footsteps on Gravel" by Fission9 - https://freesound.org/people/Fission9/sounds/521588/ - used in stR_1, stR_2, stR_3, stR_4
+  "Hiking Boot Footsteps on Stone" by Fission9 - https://freesound.org/people/Fission9/sounds/521590/ - used in stS_1, stS_2, stS_3, stS_4, stS_5, stS_6
+  "Footsteps_Mountain_Boots_Snow_Walk_Mono.wav" by Nox_Sound - https://freesound.org/people/Nox_Sound/sounds/613849/ - used in stN_1, stN_2, stN_3, stN_4, stN_5, stN_6
+  "Slow Water Footsteps" by Adielees9 - https://freesound.org/people/Adielees9/sounds/369580/ - used in stW_1, stW_2, stW_3, stW_4, stW_5
+  "Chaffinch (ziablik)" by urupin - https://freesound.org/people/urupin/sounds/122618/ - used in bird_1, bird_2, bird_3, bird_4, bird_5
+  "European singing birds" by Breviceps - https://freesound.org/people/Breviceps/sounds/515291/ - used in bird_6, bird_7, bird_8
+  "Tawny Owl in Molkom, Sweden." by Marcuspepsi - https://freesound.org/people/Marcuspepsi/sounds/450214/ - used in owl_1, owl_2
+  "Owl Hoot" by Breviceps - https://freesound.org/people/Breviceps/sounds/465697/ - used in owl_3
+  "Croaking Frogs" by Breviceps - https://freesound.org/people/Breviceps/sounds/573584/ - used in frog_1, frog_2, frog_3
+  "Hooded Crow: Cawing" by Mish7913 - https://freesound.org/people/Mish7913/sounds/741366/ - used in crowA_1, crowA_2, crowA_3
+  "crow.wav" by nigelcoop - https://freesound.org/people/nigelcoop/sounds/75162/ - used in crowA_4, crowA_5
+  "Wind through trees (loop)" by NomadApe - https://freesound.org/people/NomadApe/sounds/444921/ - used in windL
+  "wind_howl2_mono.wav" by swiftoid - https://freesound.org/people/swiftoid/sounds/117610/ - used in windH
+  "Light Rain" by cubilon - https://freesound.org/people/cubilon/sounds/408277/ - used in rainL
+  "Rain heavy 2 (rural)" by jmbphilmes - https://freesound.org/people/jmbphilmes/sounds/200272/ - used in rainH
+  "Ambience Crickets Night.wav" by Solar01 - https://freesound.org/people/Solar01/sounds/662882/ - used in crick
+  "Robin's spring song" by itinerantmonk108 - https://freesound.org/people/itinerantmonk108/sounds/733104/ - used in songs
+
+== The Minstrel's lute (sfx/rec7.mp3, v10.40; CC0 1.0, https://creativecommons.org/publicdomain/zero/1.0/) ==
+Cut from these recordings (trimmed, levelled, mono, MP3 112 kbps; the strike and crit takes lay a strum and a note together):
+  "Medieval Lute Chords" by f-r-a-g-i-l-e - https://freesound.org/people/f-r-a-g-i-l-e/sounds/506266/ - used in luN_1-6 (the basic note), luStrike, luHeal, luDirge, luCrit, luBuff
+  "Mandolin Strum High G Chord.wav" by gollybob - https://freesound.org/people/gollybob/sounds/413490/ - used in luWar, luStrike, luCrit
+  "1600s.mp3" by outerandeventhorizon - https://freesound.org/people/outerandeventhorizon/sounds/488809/ - used in luGrand

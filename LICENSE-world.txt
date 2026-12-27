@@ -1,0 +1,42 @@
+World textures and props in The Long Road North
+===============================================
+
+wtex.js — 16 tileable surface textures (ashlar, fieldstone, timber, plaster, thatch, shingle,
+  slate, rock, bark, cobbles, planks, canvas, grass, dirt, forest floor, moor)
+  Source: Poly Haven (polyhaven.com) materials castle_wall_slates, rustic_stone_wall,
+  weathered_brown_planks, medieval_wall_01, thatch_roof_angled, roof_09, roof_slates_02,
+  rock_wall_02, bark_brown_02, cobblestone_floor_04, old_planks_02, rough_linen, grass_ground,
+  dirt_floor, forest_leaves_02, sparse_grass. Licence: CC0 1.0 (public domain); no attribution
+  required, given as a courtesy. Changes: smoothed into flat painted regions, recoloured to the
+  Verdant Elf Guardian's palette, relief shading baked in from each material's height map.
+wtex.js also holds 4 cloth and leather detail maps for townsfolk and foes, and cut-outs for
+  leaves, fir sprays and grass:
+props3d.js — 8 models: timber, stone, thatched and log houses, a tent, a market stall,
+  boulders and a dead tree.
+  Source: generated for this game with Meshy AI (meshy.ai) on the game owner's account
+  (text-to-image for the textures, text-to-3D for the models), from prompts written here.
+  Rights: governed by the owner's Meshy account and Meshy's terms of service for generated
+  assets; they are used here at the owner's direction.
+  Changes: textures made seamless, colour-graded to the character bodies' palette and packed
+  into one atlas with height maps; models reduced to 1,200-5,200 triangles, unwrapped again
+  and their colours baked from the full-detail models, set on the ground facing the road.
+
+weapons3d.js and icons3d.js — weapons, shields, banners, lutes, books and every pack icon
+  Source: modelled for this game in Blender (scripted here, no outside assets); the icons are
+  renders of those models and of small item models made the same way.
+  Weapon texture (v9.38): the 21 weapon models were laid out on one shared UV sheet and
+  retextured with Meshy AI (meshy.ai) on the owner's account, styled from the elf huntress
+  body; the result is one 2048 x 2048 sheet. Rights: governed by the owner's Meshy account
+  and Meshy's terms of service for generated assets; used here at the owner's direction.
+chr/<key>L.js — lighter copies of the seven Meshy bodies (see LICENSE-bodies.txt), reduced to
+  about 12,000 triangles with a recolour mask, worn by townsfolk and foes.
+
+chr/townsman.js, townswoman.js, goblin.js, orc.js and their <key>L.js copies — four extra
+  bodies for townsfolk, goblins and orcs (v9.38)
+  Source: generated with Meshy AI (meshy.ai) text-to-3D on the owner's account, then
+  retextured there in the style of the elf huntress body; the orc was reduced with Meshy's
+  remesh tool. Rights: governed by the owner's Meshy account and Meshy's terms of service
+  for generated assets; used here at the owner's direction.
+  Changes: reduced to 18,000-40,000 triangles, unwrapped again where needed and their
+  colours baked from the full-detail models, skinned to the game's 18 bones (Blender
+  bone-heat weights plus hand-set joints), recolour masks added, packed.

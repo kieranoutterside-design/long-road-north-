@@ -1,0 +1,45 @@
+Character bodies in The Long Road North
+=======================================
+
+chr/<key>.js — the player's base bodies, one per race and sex (one dwarf)
+  elfF  "Verdant Elf Guardian"        elf, female
+  elfM  "Eldric Verdantbane"          elf, male
+  manF  "Emerald Huntress"            man, female
+  manM  "Emerald Sentinel"            man, male
+  hobF  "Emerald Halfling Guardian"   halfling, female
+  hobM  "Forest Hobbit"               halfling, male
+  dwarf "Ironforge Sentinel"          dwarf (both sexes)
+  Source: models the game's owner made with Meshy AI (meshy.ai) and supplied for this game.
+  Rights: governed by the owner's Meshy account and Meshy's terms of service for generated
+  assets; they are used here at the owner's direction.
+  Changes: weapons held in the sculpts were cut away (the Huntress's two daggers, the
+  Sentinel's two swords, the Forest Hobbit's knife) and the gaps closed; each reduced from
+  0.7-1.1 million triangles to about 40,000; skinned to the game's 18 bones (Blender's
+  automatic bone-heat weights, then hand-tuned rules for skirts and hands); textures
+  reduced to 1024 x 1024; packed.
+
+bodymh.js — the base human bodies for townsfolk and foes (and the stand-in while a
+  player body file loads)
+  Source: the MakeHuman "hm08" base mesh, its shape targets and its skinning weights,
+  as shipped in the MPFB2 repository (makehumancommunity.org).
+  Licence: CC0 1.0 Universal (public domain dedication). No attribution is required;
+  it is given here as a courtesy.
+  Changes: shaped, posed to the game's bind pose, reduced to the game's 18 bones, packed.
+
+chr/animals.js — the village and farm animals: horse, cow, pig, dog and cat (from v10.49)
+  Source: "Farm Animals" (horse, cow, pig) and "Animal Pack Vol.2" (dog, cat) by Quaternius
+  (quaternius.com), from the author's uploads on OpenGameArt.org.
+  Licence: CC0 1.0 Universal (public domain dedication). No attribution is required;
+  it is given here as a courtesy.
+  Changes: colours moved from materials into the vertices (the dog recoloured brown), sized
+  to the game's world, idle and walk clips kept and resampled, packed.
+
+chr/moves.js — the hero's combat moves: a three-swing combo with its recoveries, a sword block,
+  hits to the body and to the head, a knock-down and getting up, a fall (from v10.91)
+  Source: "Universal Animation Library" and "Universal Animation Library 2" (free Standard
+  versions) by Quaternius (quaternius.com), from the author's uploads on OpenGameArt.org.
+  Licence: CC0 1.0 Universal (public domain dedication). No attribution is required;
+  it is given here as a courtesy.
+  Changes: moved onto the game's 18-bone skeleton (mirrored so the weapon arm leads), the hips'
+  movement split into a track along the ground and the rest, resampled at 30 frames a second,
+  packed.

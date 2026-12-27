@@ -1,0 +1,143 @@
+The Long Road North - recorded music (mus/ and three short cues in sfx/rec6.mp3)
+
+All the game's music is these sixty-two recordings (fourteen added in v11.11, thirty-one in v11.22). Each was trimmed of silence at its start and end, levelled (about -18 LUFS; the
+three battle tracks about -17), limited to -1.5 dB and saved as 96 kbps stereo MP3. Night Town was given a 3-second fade at its end, and so were Tavern Loop One and Rum 'n The Barrel (both end mid-phrase).
+The v11.22 tracks were made the same way, the five battle ones to about -17 LUFS (Roaming One and Thatched Villagers also faded over their last 3 s).
+Nothing else was changed. In a fight, Chased by Wolves starts 14 s in and Battle of the Creek 58 s in, Behind the Sword 38 s in, The Great Battle 9 s in, Passage of Arms 15 s in, Medieval: Battle 5 s in. Three short cuts also play as
+cues (sfx/rec6.mp3, 128 kbps stereo): the level-up is the closing bars of Fantasy Armies (62.3 s to 66.7 s), the quest chime is the
+closing chord of Peaceful Place (89.9 s to 92.9 s), and the music-volume preview in Settings is the opening of Celtic Whispers (0 s to
+4 s), each faded at its end.
+
+== CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) ==
+"Celtic Whispers" by Alexander Nakarada | https://creatorchords.com/music/celtic-whispers/
+  mus/celtic-whispers.mp3 - the title screen, the Fairweald by day, Stonereach by day; the music-volume preview
+"Spirits of the Greenwood" by Alexander Nakarada | https://creatorchords.com/music/spirits-of-the-greenwood/
+  mus/spirits-of-the-greenwood.mp3 - the Greenmarch by day, the Fairweald by day
+"Traversing the White Peaks" by Alexander Nakarada | https://creatorchords.com/music/traversing-the-white-peaks/
+  mus/traversing-the-white-peaks.mp3 - Stonereach by day, the Rimefells
+"Frost" by Alexander Nakarada | https://creatorchords.com/music/frost/
+  mus/frost.mp3 - the Rimefells
+"Celtic Ambiance" by Alexander Nakarada | https://creatorchords.com/music/celtic-ambiance/
+  mus/celtic-ambiance.mp3 - towns and the open land at night, the Sallowmire
+"Chased by Wolves" by Alexander Nakarada | https://creatorchords.com/music/chased-by-wolves/
+  mus/chased-by-wolves.mp3 - battle
+"Battle of the Creek" by Alexander Nakarada | https://creatorchords.com/music/battle-of-the-creek/
+  mus/battle-of-the-creek.mp3 - battle
+"Fantasy Music - Night Town" by Angus Macnaughton (2014) | https://opengameart.org/content/fantasy-music-night-town
+  mus/night-town.mp3 - towns and the open land at night
+"Dark Lands" by Alexandr Zhelanov, https://www.youtube.com/@AlexandrZhelanovsMusic | https://opengameart.org/content/dark-lands
+  mus/dark-lands.mp3 - the Mirkwold, the Duskmoor and Blackreach
+
+"Tavern Loop One" by Alexander Nakarada | https://creatorchords.com/music/tavern-loop-one/
+  mus/tavern-loop-one.mp3 - by an inn, towns by day, the Greenmarch by day
+"Bonfire" by Alexander Nakarada | https://creatorchords.com/music/bonfire/
+  mus/bonfire.mp3 - by an inn, the Greenmarch by day, Stonereach by day
+"Village Ambiance" by Alexander Nakarada | https://creatorchords.com/music/village-ambiance/
+  mus/village-ambiance.mp3 - towns and the open land at night
+"The Medieval Banquet" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/the-medieval-banquet
+  mus/the-medieval-banquet.mp3 - by an inn, towns by day, the Greenmarch by day
+"Rum 'n The Barrel" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/rum-n-the-barrel
+  mus/rum-n-the-barrel.mp3 - by an inn, the Fairweald by day
+"Fiddle De Dee" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/fiddle-de-dee
+  mus/fiddle-de-dee.mp3 - by an inn, the Fairweald by day, Stonereach by day
+"Through The Woods" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/through-the-woods
+  mus/through-the-woods.mp3 - the Fairweald by day, the Mirkwold
+"Frosty Forest" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/frosty-forest
+  mus/frosty-forest.mp3 - the Rimefells
+"Pagan Cross" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/pagan-cross
+  mus/pagan-cross.mp3 - the Duskmoor and Blackreach, the Sallowmire
+"Master of the Feast" Kevin MacLeod (incompetech.com) | https://incompetech.filmmusic.io/song/4026-master-of-the-feast
+  mus/master-of-the-feast.mp3 - by an inn, the Fairweald by day, Stonereach by day
+
+Added in v11.22:
+"Behind the Sword" by Alexander Nakarada | https://creatorchords.com/music/behind-the-sword/
+  mus/behind-the-sword.mp3 - battle
+"The Great Battle" by Alexander Nakarada | https://creatorchords.com/music/the-great-battle/
+  mus/the-great-battle.mp3 - battle
+"Passage of Arms" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/passage-of-arms
+  mus/passage-of-arms.mp3 - battle
+"The Fall of Heroes" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/the-fall-of-heroes
+  mus/the-fall-of-heroes.mp3 - battle
+"Adventure" by Alexander Nakarada | https://creatorchords.com/music/adventure/
+  mus/adventure.mp3 - the title screen, the Greenmarch by day, Stonereach by day
+"Adventure Awaits" by Alexander Nakarada | https://creatorchords.com/music/adventure-awaits/
+  mus/adventure-awaits.mp3 - the title screen, the Greenmarch by day, the Fairweald by day
+"Pathfinder" by Alexander Nakarada | https://creatorchords.com/music/pathfinder/
+  mus/pathfinder.mp3 - the Greenmarch by day, Stonereach by day
+"Roaming One" by Alexander Nakarada | https://creatorchords.com/music/roaming-one/
+  mus/roaming-one.mp3 - the Fairweald by day, the Mirkwold
+"Midsummer Magic" by Alexander Nakarada | https://creatorchords.com/music/midsummer-magic/
+  mus/midsummer-magic.mp3 - the Greenmarch by day, the Fairweald by day
+"Achaidh Cheide" by Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/music.html
+  mus/achaidh-cheide.mp3 - the Greenmarch by day, the Fairweald by day
+"Teller of the Tales" by Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/music.html
+  mus/teller-of-the-tales.mp3 - the Greenmarch by day, the Fairweald by day
+"Skye Cuillin" by Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/music.html
+  mus/skye-cuillin.mp3 - Stonereach by day, the Rimefells
+"The Streets of Prague" by Alexander Nakarada | https://creatorchords.com/music/the-streets-of-prague/
+  mus/the-streets-of-prague.mp3 - by an inn, towns by day
+"Blacksmith" by Alexander Nakarada | https://creatorchords.com/music/blacksmith/
+  mus/blacksmith.mp3 - towns by day, Stonereach by day
+"Thatched Villagers" by Kevin MacLeod (incompetech.com) | https://incompetech.com/music/royalty-free/music.html
+  mus/thatched-villagers.mp3 - towns by day
+"Lively Tavern" by Alexander Nakarada | https://creatorchords.com/music/lively-tavern/
+  mus/lively-tavern.mp3 - by an inn
+"Tavern Tales" by Alexander Nakarada | https://creatorchords.com/music/tavern-tales/
+  mus/tavern-tales.mp3 - by an inn
+"One Bard Band" by Alexander Nakarada | https://creatorchords.com/music/one-bard-band/
+  mus/one-bard-band.mp3 - by an inn
+"Suonatore di Liuto" by Kevin MacLeod (incompetech.com) | https://incompetech.filmmusic.io/song/4440-suonatore-di-liuto
+  mus/suonatore-di-liuto.mp3 - by an inn, towns by day
+"Tam Lin" by Alexander Nakarada | https://creatorchords.com/music/tam-lin/
+  mus/tam-lin.mp3 - towns and the open land at night, the Fairweald by day
+"Celtic Atmosphere" by Alexander Nakarada | https://creatorchords.com/music/celtic-atmosphere/
+  mus/celtic-atmosphere.mp3 - towns and the open land at night, the Sallowmire
+"Wintersong" by Alexander Nakarada | https://creatorchords.com/music/wintersong/
+  mus/wintersong.mp3 - the Rimefells
+"Staldorn Suite" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/staldorn-suite
+  mus/staldorn-suite.mp3 - Stonereach by day, the Rimefells
+"Woods of Imagination" by Alexander Nakarada | https://creatorchords.com/music/woods-of-imagination/
+  mus/woods-of-imagination.mp3 - the Mirkwold, the Duskmoor and Blackreach, the Sallowmire
+"The Witch Trial" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/the-witch-trial
+  mus/the-witch-trial.mp3 - the Mirkwold, the Sallowmire
+"The Paladin's Underworld" by Shane Ivers, silvermansound.com | https://www.silvermansound.com/free-music/the-paladins-underworld
+  mus/the-paladins-underworld.mp3 - the Duskmoor and Blackreach
+
+== CC BY 3.0 (https://creativecommons.org/licenses/by/3.0/) ==
+"Peaceful Place" by Alexandr Zhelanov, https://soundcloud.com/alexandr-zhelanov | https://opengameart.org/content/peaceful-place
+  mus/peaceful-place.mp3 - towns by day, the Greenmarch by day; the quest chime
+"Time to buy a new sword" by Alexandr Zhelanov, https://soundcloud.com/alexandr-zhelanov | https://opengameart.org/content/time-to-buy-a-new-sword
+  mus/time-to-buy-a-new-sword.mp3 - towns by day
+"Mystery Forest" by Alexandr Zhelanov, https://soundcloud.com/alexandr-zhelanov | https://opengameart.org/content/mystery-forest
+  mus/mystery-forest.mp3 - the Mirkwold, the Duskmoor and Blackreach, the Sallowmire
+"Fantasy Armies" by Alexandr Zhelanov, https://soundcloud.com/alexandr-zhelanov | https://opengameart.org/content/fantasy-armies
+  mus/fantasy-armies.mp3 - battle; the level-up
+
+"Enchanted Festival" by Matthew Pablo, http://www.matthewpablo.com | https://opengameart.org/content/enchanted-festival
+  mus/enchanted-festival.mp3 - by an inn, towns by day, the Greenmarch by day
+"medieval town" by syncopika | https://opengameart.org/content/medieval-town
+  mus/medieval-town.mp3 - towns by day
+
+== CC0 1.0 (https://creativecommons.org/publicdomain/zero/1.0/) ==
+"Medieval: Minstrel Dance" by RandomMind | https://opengameart.org/content/medieval-minstrel-dance
+  mus/minstrel-dance.mp3 - by an inn
+"Medieval: The Old Tower Inn" by RandomMind | https://opengameart.org/content/medieval-the-old-tower-inn
+  mus/the-old-tower-inn.mp3 - by an inn
+"Medieval: King's Feast" by RandomMind | https://opengameart.org/content/medieval-kings-feast
+  mus/kings-feast.mp3 - by an inn
+"Medieval: The Bard's Tale" by RandomMind | https://opengameart.org/content/medieval-the-bards-tale
+  mus/the-bards-tale.mp3 - the Greenmarch by day, the Fairweald by day
+"Medieval: Harvest Season" by RandomMind | https://opengameart.org/content/medieval-harvest-season
+  mus/harvest-season.mp3 - by an inn, towns by day, the Greenmarch by day
+"Medieval: Exploration" by RandomMind | https://opengameart.org/content/medieval-exploration
+  mus/exploration.mp3 - the title screen, the Greenmarch by day, Stonereach by day
+"Medieval: Battle" by RandomMind | https://opengameart.org/content/medieval-battle
+  mus/medieval-battle.mp3 - battle
+"Medieval: Market Day" by RandomMind | https://opengameart.org/content/medieval-market-day
+  mus/market-day.mp3 - towns by day
+"Medieval: Rejoicing" by RandomMind | https://opengameart.org/content/medieval-rejoicing
+  mus/rejoicing.mp3 - by an inn, towns by day
+"Fantasy: Rising Moon" by RandomMind | https://opengameart.org/content/fantasy-rising-moon
+  mus/rising-moon.mp3 - towns and the open land at night
+"Fantasy: Lament for a Warrior's Soul" by RandomMind | https://opengameart.org/content/fantasy-lament-for-a-warriors-soul
+  mus/lament-for-a-warriors-soul.mp3 - the Mirkwold, the Duskmoor and Blackreach
