@@ -2190,16 +2190,16 @@ const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2,eout=t=>1-Math.pow(1-t,3);
 function layPose(B,P,w,P2,w2){for(const n in P){const b=B[n];if(!b)continue;const a=P[n],q=P2&&P2[n]?P2[n]:a,r=b.rotation;const tx=a[0]+(q[0]-a[0])*(w2||0),ty=a[1]+(q[1]-a[1])*(w2||0),tz=a[2]+(q[2]-a[2])*(w2||0);
  r.set(r.x+(tx-r.x)*w,r.y+(ty-r.y)*w,r.z+(tz-r.z)*w)}}
 /* after the game's gait (syncRig): the blow, the stance, and each family's way of moving. e is the foe (st, t), U its unit (wind) */
-function act(g,e,U,dt){const u=g.userData,B=u.bones;if(!B||u.beast)return;const D=DES[u.mob3]||{},A=atkPoses(D),st=e.st,K_=r=>1-Math.exp(-Math.min(dt,.05)*r);
+function act(g,e,U,dt){const u=g.userData,B=u.bones;if(!B||u.beast)return;const D=DES[u.mob3]||{},fa=u.faO,A=fa?{}:atkPoses(D),st=e.st,K_=r=>1-Math.exp(-Math.min(dt,.05)*r);
  let wW=0,wS=0;
  if(st==='wind'){const p=cl(1-e.t/((U&&U.wind)||.6),0,1);wW=ease(Math.min(1,p/.6));e.atp=0}
  else if(st==='strike'){const q=cl(1-e.t/.24,0,1);wW=1;wS=eout(Math.min(1,q/.55));e.atp=1}
  else if(st==='rec'){if(e.rt0===undefined||e.rst!=='rec')e.rt0=e.t;const r=cl(1-e.t/(e.rt0||.6),0,1);wW=1-ease(Math.min(1,r/.8));wS=1;e.atp=0}
  e.rst=st;if(st!=='rec')e.rt0=undefined;
  u.atkW=(u.atkW||0)+(wW-(u.atkW||0))*K_(st==='strike'?60:st==='wind'?14:10);
- /* between blows, the guard */const att=st==='wind'||st==='strike'||st==='rec',gd=att||st==='dead'?0:(u.rd===undefined?1:u.rd)*(u.agg===0?0:1);u.gW=(u.gW===undefined?gd:u.gW+(gd-u.gW)*K_(5));if(u.gW>.01&&A.G)layPose(B,A.G,u.gW*.9);
- const w=st==='strike'?1:u.atkW;if(w>.002)layPose(B,A.W,w,A.S,wS);
- /* the stance opens for the fight and the body drops into it */const sw_=att?1:(D.fam==='troll'?.22:D.fam==='orc'?.36:.5)*u.gW;u.stW=(u.stW||0)+(sw_-(u.stW||0))*K_(6);u.atkS=0;u.atkCr=D.fam==='troll'?(att?.8:.35):D.fam==='orc'?(att?.5:.22):.3;
+ /* between blows, the guard */const att=st==='wind'||st==='strike'||st==='rec',gd=att||st==='dead'?0:(u.rd===undefined?1:u.rd)*(u.agg===0?0:1);u.gW=(u.gW===undefined?gd:u.gW+(gd-u.gW)*K_(5));if(u.gW>.01&&A.G&&!fa)layPose(B,A.G,u.gW*.9);
+ const w=st==='strike'?1:u.atkW;if(w>.002&&!fa)layPose(B,A.W,w,A.S,wS);
+ /* the stance opens for the fight and the body drops into it */const sw_=fa?0:att?1:(D.fam==='troll'?.22:D.fam==='orc'?.36:.5)*u.gW;u.stW=(u.stW||0)+(sw_-(u.stW||0))*K_(6);u.atkS=0;u.atkCr=D.fam==='troll'?(att?.8:.35):D.fam==='orc'?(att?.5:.22):.3;
  /* a wraith floats: the body rides above the ground, bobbing, the legs hang and barely step */
  if(D.float){const t=performance.now()*.001+u.seed;B.root.position.y+=D.float+Math.sin(t*1.7)*.035;for(const n of['legL','legR'])B[n].rotation.x*=.3;for(const n of['shinL','shinR'])B[n].rotation.x=B[n].rotation.x*.3+.25;for(const n of['footL','footR'])B[n].rotation.x=.55}
  /* a troll's arms hang heavy and swing wide */

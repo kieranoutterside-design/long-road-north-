@@ -311,7 +311,7 @@ function warren(op){MOSS=C('#5f7a34');const o=Out(),r=rngf(op.seed||15),fl=[],co
 
 /* ================= the Old Toll Cellars: a ruined toll-house on a terrace, the cellar's arched door in the terrace wall below ================= */
 function toll(op){MOSS=null;const o=Out(),r=rngf(op.seed||17),fl=[],coll=[],K=op.held,P=C2.kit.pal(K),
- SC=['#857561','#91806a','#786854','#9a8a72'].map(C),core=C('#2e2620'),lt=C('#b4a48a'),BEAM=C('#3e2c1e'),PL=C('#c8bca0'),SLT=[C('#545056'),C('#4a464c'),C('#5e5a5e')],ER=C('#6a5a42'),mo=C('#6a7a3a');
+ SC=['#857561','#91806a','#786854','#9a8a72'].map(C),core=C('#6f6253'),lt=C('#b4a48a'),BEAM=C('#3e2c1e'),PL=C('#c8bca0'),SLT=[C('#545056'),C('#4a464c'),C('#5e5a5e')],ER=C('#6a5a42'),mo=C('#6a7a3a');
  const TH=2.4;
  /* the terrace: a retaining wall to the road, the cellar door in it; side walls; grass on top; a bank behind */
  const hole=archDoor(o,r,0,.82,1.3,.34,.3,1.0,lt,SC[2],C('#a89a80'));

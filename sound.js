@@ -827,7 +827,7 @@ const API={
  dodge(){if(!ac||!on)return;if(rs('swH',.32,{rate:.72}))rs('mail',.12,{at:.05})},
  growl(k,x,z){if(!ac||!on)return;if(Math.random()<(BEAST.has(k)||k==='troll'?.8:.5))cry(k,'atk',at3(x,z))},
  alert(k,x,z){if(!ac||!on)return;cry(k,'al',at3(x,z),.6)},
- die(k,x,z){if(!ac||!on)return;const P=at3(x,z);cry(k,'die',P,.6);const tr=k==='troll';
+ die(k,x,z,nf){if(!ac||!on)return;const P=at3(x,z);cry(k,'die',P,.6);if(nf)return;/* the fall itself is heard when it lands */const tr=k==='troll';
   setTimeout(()=>{if(k==='bird'||k==='spider')rs('fall',.3,{pos:P,rate:1.5});else{rs('fall',tr?.95:.6,{pos:P,rate:tr?.72:k==='goblin'?1.15:1});if(k==='man'||k==='orc'||k==='goblin')rs('mail',.25,{pos:P,at:.02})}},tr?550:330)},
  foeSwing(k,x,z){if(!ac||!on||BEAST.has(k)||k==='bird')return;rs(k==='troll'?'swH':'swL',k==='troll'?.5:.38,{pos:at3(x,z),rate:k==='troll'?.72:k==='goblin'?1.1:1})},
  foeShot(pj,x,z){if(!ac||!on)return;const P=at3(x,z),k=pj||'arrow';
@@ -855,5 +855,7 @@ const API={
  pick(){rs('ui',.32,{wet:0,vr:.04})},
  coin(){rs('coin',.38,{wet:.1,vr:.05})},
  /* v11.42: people at work: the smith's anvil, the woodcutter's axe, a hoe in the ground */
+ /* a body comes down: th on the ground, kn on its knees; h its height */
+ fall(k,sk,h,x,z){if(!ac||!on)return;const P=at3(x,z),b=h>2.7,m=sk==='man'||sk==='orc'||sk==='goblin';if(k==='kn'){rs('fall',b?.5:.26,{pos:P,rate:b?.85:1.3,dur:.3});return}rs('fall',b?.95:.6,{pos:P,rate:b?.72:h<1.5?1.15:1});if(m)rs('mail',.25,{pos:P,at:.02})},
  nm(k,x,z){if(!ac||!on)return;const P=at3(x,z);if(k==='anvil'){rs('hitM',.19,{pos:P,rate:1.1,vr:.05});rs('clash',.06,{pos:P,rate:1.45,at:.004})}else if(k==='chop')rs('thunk',.32,{pos:P,vr:.08});else rs('rock',.05,{pos:P,rate:1.3,dur:.25})}
 };return API})();
