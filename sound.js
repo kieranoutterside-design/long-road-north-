@@ -107,19 +107,19 @@ const SC={maj:[0,2,4,5,7,9,11],mix:[0,2,4,5,7,9,10],dor:[0,2,3,5,7,9,10],aeo:[0,
 const dm=(sc,root,d)=>root+sc[((d%7)+7)%7]+12*Math.floor(d/7);
 /* styles: an original orchestral and folk score, composed as it plays. Beats per bar, scale, root, progressions (scale degrees), sections */
 const STY={
- green:{vol:1.15,n:'Greenmarch',bpm:96,beats:3,rh:'w3',sc:'maj',root:62,penta:1,prog:[[0,3,4,0],[0,5,3,4],[0,3,5,4],[0,4,3,0]],bars:16,rest:[10,22],need:['harp','nylon','steel','strings','cbass','kit']},
- greenN:{vol:1.85,n:'Greenmarch night',bpm:62,beats:3,rh:'w3',sc:'maj',root:62,penta:1,prog:[[0,5,3,4],[0,3,5,0]],bars:12,rest:[18,34],need:['harp','nylon','strings']},
- mirk:{vol:0.67,n:'Mirkwold',bpm:186,beats:6,rh:'jig',sc:'dor',root:62,prog:[[0,6,3,0],[0,3,6,0],[0,6,5,6],[0,2,6,0]],bars:16,rest:[10,22],need:['nylon','steel','harp','kit','cbass']},
- mirkN:{vol:2.05,n:'Mirkwold night',bpm:58,beats:4,rh:'slow',sc:'dor',root:50,prog:[[0,6,3,0],[0,3,0,6]],bars:12,rest:[18,34],need:['harp','nylon','strings','cbass']},
- stone:{vol:1.9,n:'Stonereach',bpm:60,beats:4,rh:'slow',sc:'aeo',root:57,prog:[[0,5,2,6],[0,3,5,4],[0,6,5,6],[0,5,3,6]],bars:16,rest:[12,24],need:['strings','cbass','cello','horn','choir','steel','timp']},
- stoneN:{vol:2.4,n:'Stonereach night',bpm:52,beats:4,rh:'slow',sc:'aeo',root:57,prog:[[0,5,3,4],[0,6,5,4]],bars:12,rest:[18,34],need:['strings','cbass','choir','oboe','steel']},
- dusk:{vol:2.4,n:'Duskmoor',bpm:46,beats:4,rh:'slow',sc:'phr',root:50,prog:[[0,1,0,6],[0,5,1,0],[0,3,1,0]],bars:12,rest:[16,32],need:['trem','choir','cbass','bsn','harp','timp']},
+ green:{vol:1.15,n:'Javarin',bpm:96,beats:3,rh:'w3',sc:'maj',root:62,penta:1,prog:[[0,3,4,0],[0,5,3,4],[0,3,5,4],[0,4,3,0]],bars:16,rest:[10,22],need:['harp','nylon','steel','strings','cbass','kit']},
+ greenN:{vol:1.85,n:'Javarin night',bpm:62,beats:3,rh:'w3',sc:'maj',root:62,penta:1,prog:[[0,5,3,4],[0,3,5,0]],bars:12,rest:[18,34],need:['harp','nylon','strings']},
+ mirk:{vol:0.67,n:'Senigir',bpm:186,beats:6,rh:'jig',sc:'dor',root:62,prog:[[0,6,3,0],[0,3,6,0],[0,6,5,6],[0,2,6,0]],bars:16,rest:[10,22],need:['nylon','steel','harp','kit','cbass']},
+ mirkN:{vol:2.05,n:'Senigir night',bpm:58,beats:4,rh:'slow',sc:'dor',root:50,prog:[[0,6,3,0],[0,3,0,6]],bars:12,rest:[18,34],need:['harp','nylon','strings','cbass']},
+ stone:{vol:1.9,n:'Akmenor',bpm:60,beats:4,rh:'slow',sc:'aeo',root:57,prog:[[0,5,2,6],[0,3,5,4],[0,6,5,6],[0,5,3,6]],bars:16,rest:[12,24],need:['strings','cbass','cello','horn','choir','steel','timp']},
+ stoneN:{vol:2.4,n:'Akmenor night',bpm:52,beats:4,rh:'slow',sc:'aeo',root:57,prog:[[0,5,3,4],[0,6,5,4]],bars:12,rest:[18,34],need:['strings','cbass','choir','oboe','steel']},
+ dusk:{vol:2.4,n:'Kapalun',bpm:46,beats:4,rh:'slow',sc:'phr',root:50,prog:[[0,1,0,6],[0,5,1,0],[0,3,1,0]],bars:12,rest:[16,32],need:['trem','choir','cbass','bsn','harp','timp']},
  town:{vol:0.73,n:'Tavern',bpm:228,beats:6,rh:'jig',sc:'mix',root:62,prog:[[0,6,3,0],[0,3,6,4],[0,4,6,0]],bars:16,rest:[6,12],need:['violin','nylon','picc','kit','cbass']},
- frost:{vol:3.1,n:'Rimefells',bpm:54,beats:4,rh:'slow',sc:'aeo',root:62,prog:[[0,5,3,4],[0,3,6,5],[0,6,3,4]],bars:12,rest:[14,28],need:['harp','steel','strings','cbass','choir']},
- bog:{vol:2.2,n:'Sallowmire',bpm:66,beats:4,rh:'slow',sc:'phr',root:45,prog:[[0,1,0,6],[0,3,1,0],[0,1,3,1]],bars:12,rest:[14,28],need:['bsn','pizz','trem','cbass','oboe']},
+ frost:{vol:3.1,n:'Speigar',bpm:54,beats:4,rh:'slow',sc:'aeo',root:62,prog:[[0,5,3,4],[0,3,6,5],[0,6,3,4]],bars:12,rest:[14,28],need:['harp','steel','strings','cbass','choir']},
+ bog:{vol:2.2,n:'Balamar',bpm:66,beats:4,rh:'slow',sc:'phr',root:45,prog:[[0,1,0,6],[0,3,1,0],[0,1,3,1]],bars:12,rest:[14,28],need:['bsn','pizz','trem','cbass','oboe']},
  fair:{vol:1.7,n:'Fairweald',bpm:92,beats:3,rh:'w3',sc:'maj',root:64,penta:1,prog:[[0,3,4,0],[0,5,3,4],[0,3,5,6]],bars:16,rest:[10,22],need:['harp','nylon','strings','cbass','oboe','kit']},
- black:{vol:2.5,n:'Blackreach',bpm:44,beats:4,rh:'slow',sc:'phr',root:43,prog:[[0,1,0,6],[0,5,1,0],[0,1,4,1]],bars:12,rest:[12,26],need:['trem','choir','cbass','timp','taiko','horn','kit']},
- townD:{vol:1.9,n:'Lanternwatch',bpm:56,beats:4,rh:'slow',sc:'aeo',root:57,prog:[[0,5,3,4],[0,3,4,0]],bars:12,rest:[14,26],need:['oboe','harp','strings','cbass']}};
+ black:{vol:2.5,n:'Degesar',bpm:44,beats:4,rh:'slow',sc:'phr',root:43,prog:[[0,1,0,6],[0,5,1,0],[0,1,4,1]],bars:12,rest:[12,26],need:['trem','choir','cbass','timp','taiko','horn','kit']},
+ townD:{vol:1.9,n:'Ziburin',bpm:56,beats:4,rh:'slow',sc:'aeo',root:57,prog:[[0,5,3,4],[0,3,4,0]],bars:12,rest:[14,26],need:['oboe','harp','strings','cbass']}};
 /* the orchestral bass drum and cymbal, for weight at the start of a battle tune's sections */
 /* vowel formants for the grunts a body gives when struck */
 const VOW={a:[[730,1],[1090,.5],[2440,.25]],o:[[570,1],[840,.55],[2410,.2]],e:[[530,1],[1840,.45],[2480,.25]],u:[[300,1],[870,.4],[2240,.15]]};

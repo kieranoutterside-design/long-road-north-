@@ -2320,7 +2320,7 @@ K.coldForge=()=>K.once('coldforge',()=>{const mk=far=>{const b=new B(77),r=b.r,c
  /* the piers */const pier=(x,h,n)=>{let y=-.3;st(x,.12,2.86,1.72,.84,1.62,.95);for(let i=0;i<n;i++){const hh=(h+.3)/n;b.save().at(x+(r()-.5)*.05,y+hh/2,2.80,(r()-.5)*.05);st(0,0,0,1.24-(far?0:.06*r()),hh*.988,1.18,.84+.26*r(),{no:''});b.back();y+=hh}};pier(-4.15,5.0,far?2:6);st(-4.15,5.18,2.86,1.66,.42,1.56,1.10,{no:''});st(-4.15,5.52,2.80,1.96,.30,1.80,1.02,{no:''});pier(4.25,2.9,far?1:4);
  if(!far){for(const[x,y,z,a,q,w,h,d]of[[5.7,.30,4.5,.7,.35,1.2,.78,1.12],[4.0,.24,5.1,-.4,-.22,1.18,.70,1.10],[6.9,.20,3.9,1.5,.2,1.1,.6,.9],[3.2,.12,4.3,2.1,.1,.7,.5,.6],[7.9,.16,5.2,.2,-.3,.8,.5,.7]]){b.save().at(x,y,z,a,1,q,q*.6);b.cbox(0,0,0,w,h,d,mul(c,.80+.3*r()),31,{ch:.05});b.box(0,h*.5+.02,0,w*.80,.07,d*.80,SNW,93,{no:'y',tp:.7});b.back()}}
  /* within: soot-black, the hearth long cold, snow blown in over the sill, a chain with its hook */b.q([-2.3,-.2,.62],[2.3,-.2,.62],[2.3,4.4,.62],[-2.3,4.4,.62],[.010,.011,.014],98);
- if(!far){st(0,.42,1.02,2.3,.84,.7,.40);b.ball(0,.86,1.05,.82,.17,.26,[.16,.155,.15],{lv:1,j:.2});K.tube(b,[[.62,3.9,1.30,.022],[.60,2.0,1.32,.022]],4,IRN);K.tube(b,[[.60,2.0,1.32,.026],[.70,1.86,1.32,.028],[.66,1.72,1.32,.022],[.54,1.76,1.32,.010]],4,IRN);drift(b,-.4,-.02,2.0,1.9,.34,1.0)}
+ /* the hearth, its chain and the snow on the sill are behind the door now */
  /* the stack: four stages of great blocks going in, its head broken */{const X=5.0,Z=-1.5;for(const[y,h,w,d]of far?[[7.2,6.4,2.4,2.2]]:[[5.6,2.6,2.75,2.4],[7.75,1.7,2.45,2.15],[9.2,1.25,2.2,1.95]]){if(far){st(X,y,Z,w,h,d,.8,{no:''});continue}const n=Math.round(h/.62);for(let i=0;i<n;i++){const hh=h/n,yy=y-h/2+hh*(i+.5);let x=-w/2;while(x<w/2-.1){let q=.7+.5*r();if(w/2-x-q<.35)q=w/2-x;if(!(y>9&&i===n-1&&r()<.55))for(const s of[1])b.cbox(X+x+q/2,yy,Z,q*.985,hh*.985,d*(.96+.05*r()),mul(c,.60+.44*r()),31,{ch:.035});x+=q}}}
   if(!far){st(X,6.95,Z,2.95,.26,2.6,1.0,{no:''});for(let i=0;i<9;i++)icicle(b,X-1.3+i*.32+.1*r(),6.84,Z+1.30,.12+.62*r()*r(),.035+.02*r(),.8+.4*r())}if(!far)for(let i=0;i<4;i++)b.ball(X-.8+i*.5,9.80-.12*(i%2),Z+(r()-.5)*1.1,.34,.07,.30,SNW,{lv:0,j:.3,L:93})}
  /* snow lies on every ledge; ice hangs from the lintel */b.snowRow([-6.7,6.2,1.25],[3.0,6.18,1.25],1.40,far?.24:.30);if(!far){b.snowRow([-3.6,5.70,2.42],[-.2,5.66,2.42],1.05,.17);b.snowRow([.3,5.64,2.40],[3.4,5.70,2.40],1.0,.15);b.ball(-4.15,5.66,2.80,.92,.20,.84,SNW,{lv:1,j:.12,L:93});b.ball(4.25,2.90,2.80,.62,.16,.58,SNW,{lv:1,j:.16,L:93});for(const[a,e]of[[-8.0,-5.1],[5.3,7.9]])b.snowRow([a,.44,2.44],[e,.44,2.44],.62,.12);
@@ -2722,5 +2722,40 @@ K.mark9=l=>{const id=(l.id||'').replace('lm_',''),g=l.reg,c=SC[g]||SC[3],P=[],F=
    for(let i=0;i<9;i++){const a=i*2.39996+2,d=3.4+9*Math.sqrt((i+.5)/9);put(K.litter(i),sin(a)*d,0,cos(a)*d,r()*6)}for(let i=0;i<3;i++)put(K.raven(i),[2.2,-5.6,9.6][i],[2.55,0,1.1][i],[1.0,4.4,.3][i],i*2)}PV.push([0,0,2]);cr=15}
  return{P,col:CO,fires:F,pave:PV,clear:cr,tree}};
 }
+/* ---------- the lore's two doors (27 December 2026): the Tithe Barn in the crow woods, and the Shut Room under the eastern peaks ---------- */
+{const K=W6.K,B=K.B,TS=W6.TS,hx=K.hx,mul=K.mul,C=K.C,PI=Math.PI,IRN=[.070,.070,.078];
+/* a ring of iron or brass: n sides, r wide, t thick, standing in the plane of the wall */
+const ring=(b,x,y,z,r,t,c,n=10,L)=>{const P=[];for(let i=0;i<=n;i++){const a=i/n*2*PI;P.push([x+Math.sin(a)*r,y+Math.cos(a)*r,z,t])}K.tube(b,P,4,c,L)};
+/* a barn as long as a street of houses: a foot of stone, black boards, a roof of old thatch, and two great leaves of oak with a bar across them. Nobody has opened it in living memory. Its door looks along +z */
+K.titheBarn=()=>K.once('tithebarn',()=>{const mk=far=>{const b=new B(41),r=b.r,LN=16.4,W=9.0,h=3.9,rh=4.7,H1=1.05,bd=hx('#6a4c33'),bm=C.beam2||C.beam,st=mul(C.stoneG||C.stoneL,.92);
+ const seg=(x0,x1,y0,y1,z,cc,L,ka,kb)=>{const s=(TS[L]||1)*(L===6?.8:.9),u=r()*3;b.q([x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z],cc,L,[x0,y0,x1,y0,x1,y1,x0,y1].map((v,i)=>v/s+(i%2?0:u)),[ka,ka,kb,kb])},wall=(ww,y0,y1,z,ry,cc,L,ka,kb)=>{b.save().at(0,0,0,ry);seg(-ww/2,ww/2,y0,y1,z,cc,L,ka,kb);b.back()};
+ b.save().at(0,0,0,PI/2);/* here the ridge runs along z */
+ for(const[ww,z,ry]of[[W,LN/2,0],[W,LN/2,PI],[LN,W/2,PI/2],[LN,W/2,-PI/2]]){const fr=ry<0;/* the front: the stone leaves off at the door */b.save().at(0,0,0,ry);for(const[x0,x1]of fr?[[-ww/2-.18,-2.30],[2.30,ww/2+.18]]:[[-ww/2-.18,ww/2+.18]]){seg(x0,x1,-1.8,H1,z+.18,st,4,.62,1);b.q([x0,H1,z+.18],[x1,H1,z+.18],[x1,H1+.10,z],[x0,H1+.10,z],mul(st,1.15))}b.back();wall(ww,H1,h*.72,z,ry,bd,6,.82,.98);wall(ww,h*.72,h,z,ry,bd,6,.98,.66)}
+ for(const e of[1,-1]){const z=e*LN/2,A=[-W/2,h,z],B_=[W/2,h,z],T_=[0,h+rh-.02,z],g=(TS[6]||1)*.8,f=p=>[p[0]*e/g,p[1]/g];e>0?b.t(A,B_,T_,bd,6,[...f(A),...f(B_),...f(T_)],[.98,.98,.70]):b.t(B_,A,T_,bd,6,[...f(B_),...f(A),...f(T_)],[.98,.98,.70]);
+  if(!far){for(const y of[h,h+rh*.42])b.box(0,y,z+e*.05,W*(1-(y-h)/rh)-.2,.24,.16,bm,7);b.bar([-W*.40,h+.1,z+e*.05],[-.12,h+rh*.86,z+e*.05],.20,.14,bm,7);b.bar([W*.40,h+.1,z+e*.05],[.12,h+rh*.86,z+e*.05],.20,.14,bm,7);/* an owl's hole */b.poly((P=>e>0?P:P.reverse())(Array.from({length:9},(_,i)=>{const a=i/9*2*PI;return[Math.cos(a)*.24,h+rh*.62+Math.sin(a)*.24,z+e*.03]})),[.010,.009,.008],98)}}
+ K.roof(b,W,LN,h,rh,'thatch',{far,c:mul(C.thatch,.80),moss:.5});b.back();
+ /* posts, sill and plate along the front and the back; five buttresses of stone */
+ for(const e of[1,-1]){b.save().at(0,0,0,e>0?0:PI);const z=W/2;b.box(0,h-.10,z+.08,LN+.1,.26,.20,bm,far?98:7);b.box(0,H1+.20,z+.06,LN,.22,.16,bm,far?98:7);if(!far)for(const x of[-8.05,-6.0,-4.2,-2.4,2.4,4.2,6.0,8.05])b.box(x,(H1+h)/2+.1,z+.07,.26,h-H1-.2,.18,bm,7);
+  for(const x of e>0?[-7.1,-3.3,3.3,7.1]:[-7.1,-3.4,0,3.4,7.1]){b.box(x,.45,z+.62,.86,4.3,1.0,mul(st,.94),far?98:4,{no:'y'});b.box(x,2.80,z+.42,.82,.50,.62,mul(st,1.04),far?98:4,{tp:.62,tz:.5});if(!far)b.box(x,2.60,z+.86,.92,.10,.50,mul(st,1.18),98,{tp:.9})}b.back()}
+ /* the door: a frame a man could not lift, two leaves of oak gone silver, iron straps, a bar in its brackets, a chain and a lock as big as a head */
+ {const z=W/2,oak=hx('#6f6152'),w2=1.86,dh=3.16,y0=.10;b.box(0,-.28,z+.55,5.0,.56,1.9,mul(st,1.05),far?98:4,{no:'y'});for(const e of[-1,1])b.box(e*2.13,1.72,z+.24,.42,3.5,.52,bm,far?98:7);b.box(0,3.42,z+.26,5.1,.46,.58,bm,far?98:7);
+  if(far){b.box(0,y0+dh/2,z+.08,w2*2,dh,.14,mul(oak,.8),98);return b.end({gh:1.1,gk:.70})}
+  b.q([-w2-.05,y0-.05,z+.02],[w2+.05,y0-.05,z+.02],[w2+.05,3.25,z+.02],[-w2-.05,3.25,z+.02],[.012,.010,.009],98);
+  for(const e of[-1,1]){for(let i=0;i<5;i++){const w=w2/5,x=e*(w*(i+.5)+.012);b.box(x,y0+.05+dh/2,z+.12+.012*r(),w*.965,dh-.02-.05*r(),.10,mul(oak,.72+.40*r()),6,{g:'y',k:[.72,1]})}
+   for(const y of[.62,1.72,2.86])b.box(e*w2/2,y,z+.20,w2-.10,.20,.07,mul(oak,.62),7,{g:'x'});b.bar([e*.14,.72,z+.20],[e*(w2-.14),1.62,z+.20],.17,.06,mul(oak,.58),7);b.bar([e*.14,1.82,z+.20],[e*(w2-.14),2.76,z+.20],.17,.06,mul(oak,.58),7);
+   for(const y of[.62,2.86]){b.box(e*(w2*.56),y,z+.245,w2*.82,.085,.03,IRN,98);for(let i=0;i<5;i++)b.box(e*(.45+i*.30),y,z+.268,.05,.05,.03,mul(IRN,1.5),98)}
+   ring(b,e*.30,1.24,z+.27,.13,.020,mul(IRN,1.3));b.box(e*1.05,1.72,z+.33,.16,.46,.26,IRN,98)}
+  b.box(0,1.74,z+.37,3.7,.27,.17,mul(bm,1.18),7,{g:'x'});for(let i=0;i<9;i++)K.tube(b,[[-.42+i*.105,1.98-.55*Math.sin(i/8*PI)*.9,z+.50,.030],[-.42+(i+1)*.105,1.98-.55*Math.sin(Math.min(1,(i+1)/8)*PI)*.9,z+.50,.030]],4,mul(IRN,1.25));
+  b.box(0,1.18,z+.50,.36,.42,.16,mul(IRN,1.7),98,{tp:.92});b.box(0,1.14,z+.585,.07,.13,.02,[.006,.006,.006],98);K.tube(b,[[-.11,1.38,z+.50,.034],[-.11,1.54,z+.50,.034],[0,1.63,z+.50,.034],[.11,1.54,z+.50,.034],[.11,1.38,z+.50,.034]],5,mul(IRN,1.4))}
+ return b.end({gh:1.1,gk:.70})};const A=mk(false);A.nr=70;return[A,mk(true),620]});
+/* the door of the Shut Room, for the doorway of the old smiths' front (K.coldForge, same foot and same middle): oak gone black, three straps, a ring for a handle; the snow swept off the flags before it, and the broom */
+K.shutDoor=()=>K.once('shutdoor',()=>{const b=new B(23),r=b.r,oak=hx('#4a3a2c'),z=1.18,w=1.58,h=3.46;
+ for(let i=0;i<7;i++){const q=w*2/7,x=-w+q*(i+.5);b.box(x,h/2-.04,z+.014*r(),q*.965,h-.05*r(),.13,mul(oak,.75+.5*r()),6,{g:'y',k:[.80,1.02]})}
+ for(const y of[.52,1.74,2.96]){b.box(-.10,y,z+.10,w*2-.34,.13,.05,mul(IRN,1.25),98);b.poly([[w-.27,y+.065,z+.126],[w-.27,y-.065,z+.126],[w-.06,y-.16,z+.126],[w-.13,y,z+.126],[w-.06,y+.16,z+.126]].reverse(),mul(IRN,1.25),98);for(let i=0;i<6;i++)b.box(-w+.30+i*.48,y,z+.135,.06,.06,.03,mul(IRN,1.9),98)}
+ b.box(-1.02,1.32,z+.095,.30,.50,.05,mul(IRN,1.3),98);b.ball(-1.02,1.46,z+.15,.075,.075,.06,[.50,.30,.10],{lv:1,j:0});ring(b,-1.02,1.30,z+.17,.155,.027,[.62,.38,.12],12);
+ /* flags with the snow swept off them, banked at both sides */for(let i=0;i<9;i++){const zz=2.55+i*.98,s=.98-.05*i;for(const e of[-1,1]){const ww=(1.12+.24*r())*s;b.save().at(e*ww*.53+(r()-.5)*.10,.045-.03*r(),zz,(r()-.5)*.05);b.box(0,-.10,0,ww,.24,.90,mul([.155,.155,.160],.72+.5*r()),98.25,{tp:.96});b.back()}}
+ for(const e of[-1,1])for(let i=0;i<8;i++)b.ball(e*(1.62-.05*i+.25*r()),-.10,2.7+i*1.1,.52+.2*r(),.30+.12*r(),.75,[.700,.735,.785],{lv:1,j:.22,L:93,lo:-.3});
+ /* the broom */b.save().at(2.05,0,2.62,.5,1,-.20,-.10);K.tube(b,[[0,.42,0,.026],[0,1.95,0,.022]],5,hx('#7a5a38'));b.lathe(0,0,0,[[0,.17],[.10,.155],[.34,.070],[.50,.035]],8,hx('#9a7a42'),98);b.box(0,.36,0,.17,.05,.17,hx('#4a3424'),98);b.back();
+ const g=b.end({gh:0});g.nr=40;return[g,null,320]});}
 W6.load();if(W6.loadM)W6.loadM();if(W6.loadL)W6.loadL();
 })(typeof window!=='undefined'?window:globalThis);
