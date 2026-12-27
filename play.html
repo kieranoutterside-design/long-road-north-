@@ -1102,7 +1102,7 @@ html.mob .sk em{display:none!important}
 }
 /* v11.48: the clean HUD. html.hc with one of four layouts */
 /* clean HUD, what all designs share: one glass, one thin bronze line, one button size */
-html.hc{--g:rgba(16,13,9,.5);--g2:rgba(16,13,9,.34);--ln:rgba(231,206,156,.55);--tx:#f6edd8;--mu:#d9ceb2;--gd:#ecc770;--bs:40px;--sh:0 1px 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.7)}
+html.hc{--g:rgba(16,13,9,.5);--g2:rgba(16,13,9,.34);--ln:rgba(231,206,156,.55);--tx:#f6edd8;--mu:#d9ceb2;--gd:#ecc770;--bs:38px;--sh:0 1px 2px rgba(0,0,0,.95),0 0 5px rgba(0,0,0,.7)}
 html.hc #hud::before{content:'';position:fixed;left:0;right:0;top:0;height:96px;background:linear-gradient(180deg,rgba(9,7,4,.46),rgba(9,7,4,.2) 55%,rgba(9,7,4,0));pointer-events:none;z-index:-1}
 /* bars */
 html.hc .uf .ufb{background:none!important;border:0!important;box-shadow:none!important;animation:none!important;margin:0!important}
@@ -1128,16 +1128,16 @@ html.hc #obj{gap:1px!important}html.hc #obj .orow{background:none!important;bord
 html.hc #obj .orow i{font-size:9px!important;width:12px;text-align:center;color:var(--gd)}html.hc #obj .orow.ep i{color:#9fd4f2}html.hc #obj .orow.ep{color:#cfeafa!important}
 /* map */
 html.hc #mm #mmc{border-radius:50%;box-shadow:0 0 0 1.5px var(--ln),0 0 0 3px rgba(16,13,9,.55),0 2px 8px rgba(0,0,0,.45)}
-html.hc #mm #hloc{white-space:nowrap;position:relative;left:50%;transform:translateX(-50%);width:max-content;font-size:13px!important;color:var(--tx)!important;text-shadow:var(--sh)!important}html.hc #mm #hdate{font-size:10.5px!important;color:var(--mu)!important;text-shadow:var(--sh)!important}
+html.hc #mm #hloc{white-space:nowrap;position:relative;left:50%;transform:translateX(calc(-1*max(50%,100% - 54px)));width:max-content;font-size:13px!important;color:var(--tx)!important;text-shadow:var(--sh)!important}html.hc #mm #hdate{font-size:10.5px!important;color:var(--mu)!important;text-shadow:var(--sh)!important}
 /* skills: every one as big as the switch */
 html.hc #cbtn .sk:not(#_),html.hc #cbtn #bqk:not(#_),html.hc #cbtn #bsw:not(#_){width:var(--bs)!important;height:var(--bs)!important;border:1.5px solid var(--ln)!important;background:radial-gradient(circle at 50% 30%,rgba(64,52,34,.72),rgba(14,11,7,.78) 78%)!important;box-shadow:0 1px 5px rgba(0,0,0,.45),inset 0 0 0 1px rgba(0,0,0,.35)!important;overflow:visible!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
-html.hc #cbtn .sk::before,html.hc #cbtn #bqk::before,html.hc #cbtn #bsw::before{content:'';position:absolute;inset:-3px;border-radius:50%} /* the finger's area is bigger than the button */
+html.hc #cbtn .sk::before,html.hc #cbtn #bqk::before,html.hc #cbtn #bsw::before{content:'';position:absolute;inset:-5px;border-radius:50%} /* the finger's area is bigger than the button */
 html.hc #cbtn .sk .ski{inset:0;width:100%!important;height:100%!important;border-radius:50%}html.hc #cbtn .sk .ski>circle:first-of-type{fill:transparent!important}html.hc #cbtn .sk .ski>g{transform:translate(32px,32px) scale(1)}
 html.hc #cbtn .sk[data-cat=atk]{--c:#d2694a}html.hc #cbtn .sk[data-cat=heal]{--c:#8fc46a}html.hc #cbtn .sk[data-cat=buff]{--c:#e2b955}html.hc #cbtn .sk[data-cat=ally]{--c:#74aede}html.hc #cbtn .sk[data-cat=trick]{--c:#7fb9ad}html.hc #cbtn #bqk{--c:#8fc46a}
 html.hc #cbtn .sk{border-color:color-mix(in srgb,var(--c,#e7ce9c) 78%,#d8c08e)!important}
 html.hc #cbtn .sk.lo{border-color:rgba(150,140,120,.5)!important}html.hc #cbtn .sk.lo .ski{opacity:.32;filter:grayscale(1)}
 html.hc #cbtn .sk .cdv:not(#_){inset:0!important;height:auto!important;border-radius:50%;background:conic-gradient(rgba(8,6,3,0) calc(100% - var(--cd,0%)),rgba(8,6,3,.7) 0)!important}
-html.hc #cbtn .sk .cdn:not(#_):not(#_2){font:600 17px/37px 'EB Garamond',Georgia,serif!important;font-variant-numeric:lining-nums tabular-nums!important;color:#fff8e6!important;text-shadow:0 1px 2px #000,0 0 4px #000!important}
+html.hc #cbtn .sk .cdn:not(#_):not(#_2){font:600 16.5px/35px 'EB Garamond',Georgia,serif!important;font-variant-numeric:lining-nums tabular-nums!important;color:#fff8e6!important;text-shadow:0 1px 2px #000,0 0 4px #000!important}
 html.hc #cbtn #bsw{color:var(--gd)!important}html.hc #cbtn #bsw svg{width:21px!important;height:21px!important}html.hc #cbtn #bsw b{right:-3px!important;top:-3px!important;min-width:14px!important;height:14px!important;font:600 9.5px/13px 'EB Garamond',Georgia,serif!important;border:1px solid var(--ln)!important;background:rgba(20,16,10,.95)!important}
 html.hc #cbtn #bqk svg{width:26px!important;height:26px!important}html.hc #cbtn #bqk b{right:-3px!important;bottom:-3px!important;min-width:15px!important;height:15px!important;font:600 10.5px/14px 'EB Garamond',Georgia,serif!important;font-variant-numeric:lining-nums!important;border:1px solid var(--ln)!important;background:rgba(20,16,10,.95)!important;color:var(--tx)!important}
 /* the stick */
@@ -1165,12 +1165,12 @@ html.hc #fedhud span{font:600 11px/1 'EB Garamond',Georgia,serif!important;font-
 html.hc .uf.t3 .nm,html.hc .uf.t4 .nm,html.hc .uf.t5 .nm{color:#ffd9a0!important}
 /* the chooser in the Settings */
 .hdps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}.hdpb{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;padding:8px 9px 9px;border-radius:9px;border:1px solid var(--line);background:rgba(0,0,0,.04);color:var(--ink);font:inherit}.hdpb .hdp{width:100%;height:auto;display:block;margin-bottom:3px}.hdpb b{font-family:'IM Fell English SC',Georgia,serif;font-weight:400;font-size:17px;color:var(--acc)}.hdpb small{font-size:12.5px;line-height:1.25;opacity:.85}.hdpb.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc)}
-html.hc #tags .tag b,html.hc #tags .tag small{transition:opacity .25s}html.hc #tags .tag.cr b,html.hc #tags .tag.cr small{opacity:0}
+html.hc #tags .tag b,html.hc #tags .tag small{transition:opacity .25s}html.hc #tags .tag.cr b,html.hc #tags .tag.cr small{opacity:0}html.hc #tags .tag .tq,html.hc #tags .tag .tbd{transition:opacity .25s}html.hc #tags .tag.cz b,html.hc #tags .tag.cz small,html.hc #tags .tag.cz .tq,html.hc #tags .tag.cz .tbd{opacity:0!important}
 #cmp{display:none;position:relative;width:100%;height:22px;overflow:hidden}
 #cmp::before{content:'';position:absolute;left:0;right:0;top:10px;height:2px;background:linear-gradient(90deg,rgba(244,232,204,0),rgba(244,232,204,.7) 16%,rgba(244,232,204,.7) 84%,rgba(244,232,204,0)) 0 0/100% 1px no-repeat,linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.5) 16%,rgba(0,0,0,.5) 84%,rgba(0,0,0,0)) 0 1px/100% 1px no-repeat}
 #cmp b,#cmp i{position:absolute;left:0;top:0;font-style:normal}#cmp b>u{display:block;text-decoration:none;transform:translateX(-50%);font:400 14px/22px 'IM Fell English SC',Georgia,serif;color:#f6edd8;text-shadow:0 1px 2px #000,0 0 5px rgba(0,0,0,.8)}#cmp b.s>u{font-size:11px;opacity:.75}#cmp i.t>u{display:block;margin:7px 0 0 -.5px;width:1px;height:8px;background:rgba(244,232,204,.7)}#cmp i.q>u{display:block;margin:6px 0 0 -5px;width:9px;height:9px;transform:rotate(45deg);background:linear-gradient(135deg,#ffe29a,#c78e2c);box-shadow:0 0 0 1px rgba(30,20,5,.9),0 1px 3px #000}#cmp i.q.e>u{background:linear-gradient(135deg,#c6ecff,#4a97c9)}#cmp i.f>u{display:block;margin:8px 0 0 -3px;width:6px;height:6px;border-radius:50%;background:#d4493a;box-shadow:0 0 0 1px rgba(30,8,5,.9)}
 @media (orientation:landscape){
-html.hc #cbtn{--r:calc(var(--hr) + 18px);--b:calc(16px + var(--sb) * .5)}
+html.hc #cbtn{--r:calc(var(--hr) + 14px);--b:calc(14px + var(--sb) * .5)}
 html.hc #stick{left:calc(var(--cl) + 6px)!important;bottom:calc(24px + var(--sb) * .5)!important}
 html.hc #toast{left:50%!important;right:auto!important;width:min(38vw,380px)!important;transform:translateX(-50%)!important;top:62px!important}
 html.hc #ptf{left:auto!important;right:calc(var(--hr) + 122px)!important;top:12px!important;align-items:flex-start!important;gap:4px!important}
@@ -1189,16 +1189,16 @@ html.hc.h1 #tf{position:fixed!important;left:50%!important;top:8px!important;wid
 html.hc.h1 #menu{top:10px!important;left:calc(var(--hl) + 4px)!important}html.hc.h1 #bchat{top:10px!important;left:calc(var(--hl) + 46px)!important}html.hc.h1 #bppl{top:10px!important;left:calc(var(--hl) + 88px)!important}
 html.hc.h1 #hud #obj:not(#_){top:52px!important;left:calc(var(--hl) + 8px)!important}
 html.hc.h1 #mm{width:98px!important;top:8px!important;right:calc(10px + var(--hr))!important}
-html.hc.h1 #cbtn #bsk0,html.hc.h1 #cbtn #bsk8{right:calc(var(--r) + 0.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc.h1 #cbtn #bsk1,html.hc.h1 #cbtn #bsk9{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 60.0px)!important}
-html.hc.h1 #cbtn #bsk2,html.hc.h1 #cbtn #bsk10{right:calc(var(--r) + 42.4px)!important;bottom:calc(var(--b) + 42.4px)!important}
-html.hc.h1 #cbtn #bsk3,html.hc.h1 #cbtn #bsk11{right:calc(var(--r) + 60.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc.h1 #cbtn #bsk4,html.hc.h1 #cbtn #bsk12{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 113.0px)!important}
-html.hc.h1 #cbtn #bsk5,html.hc.h1 #cbtn #bsk13{right:calc(var(--r) + 43.2px)!important;bottom:calc(var(--b) + 104.4px)!important}
-html.hc.h1 #cbtn #bsk6,html.hc.h1 #cbtn #bsk14{right:calc(var(--r) + 79.9px)!important;bottom:calc(var(--b) + 79.9px)!important}
-html.hc.h1 #cbtn #bsk7,html.hc.h1 #cbtn #bsk15{right:calc(var(--r) + 104.4px)!important;bottom:calc(var(--b) + 43.2px)!important}
-html.hc.h1 #cbtn #bqk{right:calc(var(--r) + 113.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc.h1 #cbtn #bsw{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 166.0px)!important}
+html.hc.h1 #cbtn #bsk0,html.hc.h1 #cbtn #bsk8{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h1 #cbtn #bsk1,html.hc.h1 #cbtn #bsk9{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h1 #cbtn #bsk2,html.hc.h1 #cbtn #bsk10{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h1 #cbtn #bsk3,html.hc.h1 #cbtn #bsk11{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h1 #cbtn #bsk4,html.hc.h1 #cbtn #bsk12{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h1 #cbtn #bsk5,html.hc.h1 #cbtn #bsk13{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h1 #cbtn #bsk6,html.hc.h1 #cbtn #bsk14{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h1 #cbtn #bsk7,html.hc.h1 #cbtn #bsk15{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h1 #cbtn #bqk{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h1 #cbtn #bsw{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 45px)!important}
 /* 2, Corner: portrait and bars upper left, as before but without the boxes */
 html.hc.h2 #frames{left:var(--hl)!important;top:9px!important;width:214px!important;max-width:none!important}
 html.hc.h2 .uf.me .pt{width:46px!important;height:46px!important;margin-top:0!important}
@@ -1208,37 +1208,36 @@ html.hc.h2 #menu{top:70px!important;left:calc(var(--hl) + 6px)!important}html.hc
 html.hc.h2 #hud #obj:not(#_){top:80px!important;left:calc(var(--hl) + 54px)!important}html.hc.h2 #hud:has(#bchat:not(.hid)) #obj:not(#_){top:110px!important;left:calc(var(--hl) + 8px)!important}
 html.hc.h2 #tf{position:fixed!important;left:50%!important;top:8px!important;width:264px!important;transform:translateX(-50%)}html.hc.h2 #tf .pt{width:42px!important;height:42px!important;margin-top:0!important}html.hc.h2 #tf .ufb{padding:0 0 0 9px!important}html.hc.h2 #tf .nm{font-size:14.5px!important;line-height:15px!important}html.hc.h2 #tf .ub.hp{height:11px!important;margin-top:3px!important}html.hc.h2 #tf .ub.hp span{font-size:10px!important;line-height:11px!important}html.hc.h2 #tf .ub.pw{height:4px!important;margin-top:3px!important}html.hc.h2 #tf .ub.pw span{display:none}
 html.hc.h2 #mm{width:98px!important;top:8px!important;right:calc(10px + var(--hr))!important}
-html.hc.h2 #cbtn #bsk0,html.hc.h2 #cbtn #bsk8{right:calc(var(--r) + 0.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc.h2 #cbtn #bsk1,html.hc.h2 #cbtn #bsk9{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 60.0px)!important}
-html.hc.h2 #cbtn #bsk2,html.hc.h2 #cbtn #bsk10{right:calc(var(--r) + 42.4px)!important;bottom:calc(var(--b) + 42.4px)!important}
-html.hc.h2 #cbtn #bsk3,html.hc.h2 #cbtn #bsk11{right:calc(var(--r) + 60.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc.h2 #cbtn #bsk4,html.hc.h2 #cbtn #bsk12{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 113.0px)!important}
-html.hc.h2 #cbtn #bsk5,html.hc.h2 #cbtn #bsk13{right:calc(var(--r) + 43.2px)!important;bottom:calc(var(--b) + 104.4px)!important}
-html.hc.h2 #cbtn #bsk6,html.hc.h2 #cbtn #bsk14{right:calc(var(--r) + 79.9px)!important;bottom:calc(var(--b) + 79.9px)!important}
-html.hc.h2 #cbtn #bsk7,html.hc.h2 #cbtn #bsk15{right:calc(var(--r) + 104.4px)!important;bottom:calc(var(--b) + 43.2px)!important}
-html.hc.h2 #cbtn #bqk{right:calc(var(--r) + 113.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc.h2 #cbtn #bsw{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 166.0px)!important}
+html.hc.h2 #cbtn #bsk0,html.hc.h2 #cbtn #bsk8{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h2 #cbtn #bsk1,html.hc.h2 #cbtn #bsk9{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h2 #cbtn #bsk2,html.hc.h2 #cbtn #bsk10{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h2 #cbtn #bsk3,html.hc.h2 #cbtn #bsk11{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h2 #cbtn #bsk4,html.hc.h2 #cbtn #bsk12{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h2 #cbtn #bsk5,html.hc.h2 #cbtn #bsk13{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h2 #cbtn #bsk6,html.hc.h2 #cbtn #bsk14{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h2 #cbtn #bsk7,html.hc.h2 #cbtn #bsk15{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h2 #cbtn #bqk{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h2 #cbtn #bsw{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 45px)!important}
 /* 3, Bar: bars low in the middle, skills in two straight rows */
 html.hc.h3 #frames{left:calc(50% - 130px)!important;right:auto!important;top:auto!important;bottom:calc(12px + var(--sb) * .5)!important;width:240px!important;max-width:none!important}
 html.hc.h3 .uf.me{display:block!important}html.hc.h3 .uf.me .pt{position:absolute!important;left:-30px;bottom:1px;width:24px!important;height:24px!important;border:0!important;background:none!important;box-shadow:none!important}html.hc.h3 .uf.me .pt img,html.hc.h3 .uf.me .pt .frw{display:none!important}html.hc.h3 .uf.me .pt b{position:absolute!important;inset:0!important;width:24px;height:24px!important;min-width:0!important;border:0!important;background:none!important;line-height:24px!important;font-size:13.5px!important;text-align:center;padding:0!important}html.hc.h3 .uf.me .pt::before{content:'';position:absolute;inset:2px;border-radius:4px;transform:rotate(45deg);background:rgba(20,16,10,.85);border:1px solid var(--ln);box-shadow:0 1px 4px rgba(0,0,0,.5)}
 html.hc.h3 .uf.me .nm{display:none!important}html.hc.h3 .uf.me .ufb{padding:0!important;display:flex;flex-direction:column}html.hc.h3 .uf.me .ub.hp{height:13px!important;margin:0!important}html.hc.h3 .uf.me .ub.hp span{font-size:11.5px!important;line-height:13px!important}html.hc.h3 .uf.me .ub.pw{height:8px!important;margin-top:3px!important}html.hc.h3 .uf.me .ub.pw span{display:none}html.hc.h3 .uf.me .xp{height:2px!important;margin-top:3px!important}html.hc.h3 #fvhud{order:-1;margin:0 0 4px!important}html.hc.h3 #fedhud{order:-2;margin:0 0 4px!important}
 html.hc.h3 #cbtn .sk:not(#_),html.hc.h3 #cbtn #bqk:not(#_),html.hc.h3 #cbtn #bsw:not(#_){border-radius:9px!important}html.hc.h3 #cbtn .sk .ski,html.hc.h3 #cbtn .sk .cdv:not(#_){border-radius:8px!important}html.hc.h3 #cbtn .sk::before{border-radius:9px}
-html.hc.h3 #cbtn{--r:calc(var(--hr) + 12px);--b:calc(12px + var(--sb) * .5)}
 html.hc.h3 #ctx{bottom:calc(66px + var(--sb) * .5)!important}
 html.hc.h3 #tf{position:fixed!important;left:50%!important;top:8px!important;width:264px!important;transform:translateX(-50%)}html.hc.h3 #tf .pt{width:42px!important;height:42px!important;margin-top:0!important}html.hc.h3 #tf .ufb{padding:0 0 0 9px!important}html.hc.h3 #tf .nm{font-size:14.5px!important;line-height:15px!important}html.hc.h3 #tf .ub.hp{height:11px!important;margin-top:3px!important}html.hc.h3 #tf .ub.hp span{font-size:10px!important;line-height:11px!important}html.hc.h3 #tf .ub.pw{height:4px!important;margin-top:3px!important}html.hc.h3 #tf .ub.pw span{display:none}
 html.hc.h3 #menu{top:10px!important;left:calc(var(--hl) + 4px)!important}html.hc.h3 #bchat{top:10px!important;left:calc(var(--hl) + 46px)!important}html.hc.h3 #bppl{top:10px!important;left:calc(var(--hl) + 88px)!important}
 html.hc.h3 #hud #obj:not(#_){top:52px!important;left:calc(var(--hl) + 8px)!important}
 html.hc.h3 #mm{width:98px!important;top:8px!important;right:calc(10px + var(--hr))!important}
-html.hc.h3 #cbtn #bsk0,html.hc.h3 #cbtn #bsk8{right:calc(var(--r) + 138px)!important;bottom:calc(var(--b) + 0px)!important}
-html.hc.h3 #cbtn #bsk1,html.hc.h3 #cbtn #bsk9{right:calc(var(--r) + 92px)!important;bottom:calc(var(--b) + 0px)!important}
-html.hc.h3 #cbtn #bsk2,html.hc.h3 #cbtn #bsk10{right:calc(var(--r) + 46px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h3 #cbtn #bsk0,html.hc.h3 #cbtn #bsk8{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h3 #cbtn #bsk1,html.hc.h3 #cbtn #bsk9{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h3 #cbtn #bsk2,html.hc.h3 #cbtn #bsk10{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 0px)!important}
 html.hc.h3 #cbtn #bsk3,html.hc.h3 #cbtn #bsk11{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 0px)!important}
-html.hc.h3 #cbtn #bsk4,html.hc.h3 #cbtn #bsk12{right:calc(var(--r) + 138px)!important;bottom:calc(var(--b) + 46px)!important}
-html.hc.h3 #cbtn #bsk5,html.hc.h3 #cbtn #bsk13{right:calc(var(--r) + 92px)!important;bottom:calc(var(--b) + 46px)!important}
-html.hc.h3 #cbtn #bsk6,html.hc.h3 #cbtn #bsk14{right:calc(var(--r) + 46px)!important;bottom:calc(var(--b) + 46px)!important}
-html.hc.h3 #cbtn #bsk7,html.hc.h3 #cbtn #bsk15{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 46px)!important}
-html.hc.h3 #cbtn #bqk{right:calc(var(--r) + 190px)!important;bottom:var(--b)!important}
-html.hc.h3 #cbtn #bsw{right:calc(var(--r) + 190px)!important;bottom:calc(var(--b) + 46px)!important}
+html.hc.h3 #cbtn #bsk4,html.hc.h3 #cbtn #bsk12{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h3 #cbtn #bsk5,html.hc.h3 #cbtn #bsk13{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h3 #cbtn #bsk6,html.hc.h3 #cbtn #bsk14{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h3 #cbtn #bsk7,html.hc.h3 #cbtn #bsk15{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h3 #cbtn #bqk{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h3 #cbtn #bsw{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 45px)!important}
 /* 4, Quiet: a compass instead of the map, thin bars low in the middle; what is not needed fades */
 html.hc.h4 #frames{left:calc(50% - 105px)!important;right:auto!important;top:auto!important;bottom:calc(10px + var(--sb) * .5)!important;width:210px!important;max-width:none!important;transition:opacity .5s}
 html.hc.h4.rst #frames{opacity:0}
@@ -1254,16 +1253,16 @@ html.hc.h4 #ctx{bottom:calc(36px + var(--sb) * .5)!important}html.hc.h4 #ctx but
 html.hc.h4 #menu{top:10px!important;left:calc(var(--hl) + 4px)!important}html.hc.h4 #bchat{top:10px!important;left:calc(var(--hl) + 46px)!important}html.hc.h4 #bppl{top:10px!important;left:calc(var(--hl) + 88px)!important}
 html.hc.h4 #hud #obj:not(#_){top:52px!important;left:calc(var(--hl) + 8px)!important}
 html.hc.h4 #hud #obj:not(#_){top:17px!important;left:calc(var(--hl) + 48px)!important}html.hc.h4 #hud:has(#bchat:not(.hid)) #obj:not(#_){top:50px!important;left:calc(var(--hl) + 8px)!important}html.hc.h4 #ptf{right:calc(var(--hr) + 14px)!important}html.hc.h4 #hud:not(:has(#bchat:not(.hid))) #obj:not(#_){max-width:calc(50vw - 172px - var(--hl) - 48px)!important}
-html.hc.h4 #cbtn #bsk0,html.hc.h4 #cbtn #bsk8{right:calc(var(--r) + 0.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc.h4 #cbtn #bsk1,html.hc.h4 #cbtn #bsk9{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 60.0px)!important}
-html.hc.h4 #cbtn #bsk2,html.hc.h4 #cbtn #bsk10{right:calc(var(--r) + 42.4px)!important;bottom:calc(var(--b) + 42.4px)!important}
-html.hc.h4 #cbtn #bsk3,html.hc.h4 #cbtn #bsk11{right:calc(var(--r) + 60.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc.h4 #cbtn #bsk4,html.hc.h4 #cbtn #bsk12{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 113.0px)!important}
-html.hc.h4 #cbtn #bsk5,html.hc.h4 #cbtn #bsk13{right:calc(var(--r) + 43.2px)!important;bottom:calc(var(--b) + 104.4px)!important}
-html.hc.h4 #cbtn #bsk6,html.hc.h4 #cbtn #bsk14{right:calc(var(--r) + 79.9px)!important;bottom:calc(var(--b) + 79.9px)!important}
-html.hc.h4 #cbtn #bsk7,html.hc.h4 #cbtn #bsk15{right:calc(var(--r) + 104.4px)!important;bottom:calc(var(--b) + 43.2px)!important}
-html.hc.h4 #cbtn #bqk{right:calc(var(--r) + 113.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc.h4 #cbtn #bsw{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 166.0px)!important}
+html.hc.h4 #cbtn #bsk0,html.hc.h4 #cbtn #bsk8{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h4 #cbtn #bsk1,html.hc.h4 #cbtn #bsk9{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h4 #cbtn #bsk2,html.hc.h4 #cbtn #bsk10{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h4 #cbtn #bsk3,html.hc.h4 #cbtn #bsk11{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h4 #cbtn #bsk4,html.hc.h4 #cbtn #bsk12{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h4 #cbtn #bsk5,html.hc.h4 #cbtn #bsk13{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h4 #cbtn #bsk6,html.hc.h4 #cbtn #bsk14{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h4 #cbtn #bsk7,html.hc.h4 #cbtn #bsk15{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc.h4 #cbtn #bqk{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc.h4 #cbtn #bsw{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 45px)!important}
 }
 @media (orientation:portrait){
 html.hc #cbtn{--r:calc(var(--sr) + 14px);--b:calc(16px + var(--sb) * .6)}
@@ -1276,16 +1275,32 @@ html.hc #ctx{bottom:calc(200px + var(--sb) * .6)!important}html.hc #chatlog{top:
 html.hc #toast{top:calc(236px + var(--ht))!important;left:50%!important;right:auto!important;width:min(86vw,360px)!important;transform:translateX(-50%)!important}
 html.hc #mm{width:98px!important;right:calc(8px + var(--sr))!important}
 html.hc #ptf{right:calc(var(--sr) + 10px)!important;top:calc(158px + var(--ht))!important}html.hc #ptf .pm{background:none!important;border:0!important;padding:0!important;width:98px!important;text-shadow:var(--sh);font:600 12.5px/1.15 'EB Garamond',Georgia,serif!important}html.hc #ptf .pm small{display:none!important}html.hc #ptf .pm i{height:5px!important;margin-top:2px!important}
-html.hc #cbtn #bsk0,html.hc #cbtn #bsk8{right:calc(var(--r) + 0.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc #cbtn #bsk1,html.hc #cbtn #bsk9{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 60.0px)!important}
-html.hc #cbtn #bsk2,html.hc #cbtn #bsk10{right:calc(var(--r) + 42.4px)!important;bottom:calc(var(--b) + 42.4px)!important}
-html.hc #cbtn #bsk3,html.hc #cbtn #bsk11{right:calc(var(--r) + 60.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc #cbtn #bsk4,html.hc #cbtn #bsk12{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 113.0px)!important}
-html.hc #cbtn #bsk5,html.hc #cbtn #bsk13{right:calc(var(--r) + 43.2px)!important;bottom:calc(var(--b) + 104.4px)!important}
-html.hc #cbtn #bsk6,html.hc #cbtn #bsk14{right:calc(var(--r) + 79.9px)!important;bottom:calc(var(--b) + 79.9px)!important}
-html.hc #cbtn #bsk7,html.hc #cbtn #bsk15{right:calc(var(--r) + 104.4px)!important;bottom:calc(var(--b) + 43.2px)!important}
-html.hc #cbtn #bqk{right:calc(var(--r) + 113.0px)!important;bottom:calc(var(--b) + 0.0px)!important}
-html.hc #cbtn #bsw{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) + 166.0px)!important}
+html.hc #cbtn #bsk0,html.hc #cbtn #bsk8{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc #cbtn #bsk1,html.hc #cbtn #bsk9{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc #cbtn #bsk2,html.hc #cbtn #bsk10{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc #cbtn #bsk3,html.hc #cbtn #bsk11{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc #cbtn #bsk4,html.hc #cbtn #bsk12{right:calc(var(--r) + 135px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc #cbtn #bsk5,html.hc #cbtn #bsk13{right:calc(var(--r) + 90px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc #cbtn #bsk6,html.hc #cbtn #bsk14{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc #cbtn #bsk7,html.hc #cbtn #bsk15{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 45px)!important}
+html.hc #cbtn #bqk{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 0px)!important}
+html.hc #cbtn #bsw{right:calc(var(--r) + 186px)!important;bottom:calc(var(--b) + 45px)!important}
+}
+/* narrow screens: potion and switch above the two rows; the hero's bars a little to the left where they would touch */
+@media (orientation:landscape) and (max-width:799px){
+html.hc.h1 #cbtn #bqk{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 90px)!important}
+html.hc.h1 #cbtn #bsw{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 90px)!important}
+html.hc.h2 #cbtn #bqk{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 90px)!important}
+html.hc.h2 #cbtn #bsw{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 90px)!important}
+html.hc.h3 #cbtn #bqk{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 90px)!important}
+html.hc.h3 #cbtn #bsw{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 90px)!important}
+html.hc.h4 #cbtn #bqk{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 90px)!important}
+html.hc.h4 #cbtn #bsw{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 90px)!important}
+}
+@media (orientation:landscape) and (max-width:699px){html.hc.h1 #frames{left:calc(50% - 166px)!important}}
+@media (orientation:portrait) and (max-width:399px){
+html.hc #cbtn #bqk{right:calc(var(--r) + 45px)!important;bottom:calc(var(--b) + 90px)!important}
+html.hc #cbtn #bsw{right:calc(var(--r) + 0px)!important;bottom:calc(var(--b) + 90px)!important}
 }
 </style>
 </head>
@@ -1335,7 +1350,7 @@ html.hc #cbtn #bsw{right:calc(var(--r) + -0.0px)!important;bottom:calc(var(--b) 
  load(f);show(f);next();
  function turn(){for(var j=0;j<sc.length;j++)if(j!==cur&&sc[j].getAttribute('data-k')&&sc[j].getAttribute('data-k')!==kind()){sc[j].removeAttribute('data-k');sc[j].innerHTML='';sc[j].style.backgroundImage=''}load(cur)}
  if(mq){if(mq.addEventListener)mq.addEventListener('change',turn);else if(mq.addListener)mq.addListener(turn)}
- window.LRTSC={show:function(i){load(i);show(i);next()},n:function(){return cur}}})();</script><div id="startin"><div class="tmain"><header class="thead"><svg class="tcrest" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdeab6"/><stop offset=".55" stop-color="#e2bd6c"/><stop offset="1" stop-color="#a97b36"/></linearGradient><radialGradient id="tcs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c8" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><clipPath id="tcc"><circle cx="50" cy="50" r="41"/></clipPath></defs><circle cx="50" cy="50" r="47" fill="#15142a" fill-opacity=".72" stroke="url(#tcg)" stroke-width="1.8"/><circle cx="50" cy="50" r="42.6" fill="none" stroke="url(#tcg)" stroke-width=".8" opacity=".7"/><g stroke="url(#tcg)" stroke-width="1.3" stroke-linecap="round"><path d="M50 3.6v4.4M50 92v4.4M3.6 50h4.4M92 50h4.4"/><path d="M17.2 17.2l2.4 2.4M80.4 80.4l2.4 2.4M82.8 17.2l-2.4 2.4M19.6 80.4l-2.4 2.4" stroke-width=".9" opacity=".8"/></g><g clip-path="url(#tcc)"><rect x="8" y="58" width="84" height="40" fill="#0f1424" fill-opacity=".55"/><circle cx="50" cy="24" r="13" fill="url(#tcs)"/><path d="M4 80L22 58L29 64L43 41L51 52L59 45L73 61L80 55L98 80Z" fill="#1d2444" stroke="url(#tcg)" stroke-width="1.3" stroke-linejoin="round"/><path d="M43 41L38.2 49L41.6 47.6L44 50L46.4 46.6L48.4 48.6ZM59 45L55.6 49.2L58.4 48.4L60.4 50.4L62.6 49Z" fill="url(#tcg)"/><path d="M39 100C42 91 58 89 54.5 80.5C52 74.5 49.5 70 51.5 63.5L52.6 63.5C51.4 69.5 55 74 57.5 80C61 89.5 52 93 49 100Z" fill="url(#tcg)" opacity=".95"/><path d="M50 8.5L52.1 21.9L60.5 24L52.1 26.1L50 36L47.9 26.1L39.5 24L47.9 21.9Z" fill="url(#tcg)"/><path d="M50 15.5l1.3 6.8M50 15.5l-1.3 6.8" stroke="#fff6d8" stroke-width=".5" opacity=".7"/><path d="M44.2 18.2L50 24L55.8 18.2M44.2 29.8L50 24L55.8 29.8" fill="none" stroke="url(#tcg)" stroke-width=".9" stroke-linecap="round"/></g></svg><h1 class="ttitle">The Long Road North</h1><div class="trule"><i></i><b></b><i></i></div><p class="ttag">No one has prophesied you. You are one traveller on the old roads of the North.</p></header><div class="tlow"><p class="tplace"></p><div class="tcard"><p id="tnote" class="tnote" hidden></p><div class="tload"><div class="tbarw"><i id="tbar"></i></div><p id="tmsg">Setting out…</p></div></div><div class="tfoot"><span>v11.48</span><span id="tsafe"><button class="tlink" data-safe="1">Trouble starting? Safe mode</button></span></div></div></div></div><p id="nogl" class="hid mini">This device could not start 3D graphics (WebGL), so the world cannot be drawn.</p></div>
+ window.LRTSC={show:function(i){load(i);show(i);next()},n:function(){return cur}}})();</script><div id="startin"><div class="tmain"><header class="thead"><svg class="tcrest" viewBox="0 0 100 100" aria-hidden="true"><defs><linearGradient id="tcg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fdeab6"/><stop offset=".55" stop-color="#e2bd6c"/><stop offset="1" stop-color="#a97b36"/></linearGradient><radialGradient id="tcs" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff2c8" stop-opacity=".75"/><stop offset="1" stop-color="#ffd27a" stop-opacity="0"/></radialGradient><clipPath id="tcc"><circle cx="50" cy="50" r="41"/></clipPath></defs><circle cx="50" cy="50" r="47" fill="#15142a" fill-opacity=".72" stroke="url(#tcg)" stroke-width="1.8"/><circle cx="50" cy="50" r="42.6" fill="none" stroke="url(#tcg)" stroke-width=".8" opacity=".7"/><g stroke="url(#tcg)" stroke-width="1.3" stroke-linecap="round"><path d="M50 3.6v4.4M50 92v4.4M3.6 50h4.4M92 50h4.4"/><path d="M17.2 17.2l2.4 2.4M80.4 80.4l2.4 2.4M82.8 17.2l-2.4 2.4M19.6 80.4l-2.4 2.4" stroke-width=".9" opacity=".8"/></g><g clip-path="url(#tcc)"><rect x="8" y="58" width="84" height="40" fill="#0f1424" fill-opacity=".55"/><circle cx="50" cy="24" r="13" fill="url(#tcs)"/><path d="M4 80L22 58L29 64L43 41L51 52L59 45L73 61L80 55L98 80Z" fill="#1d2444" stroke="url(#tcg)" stroke-width="1.3" stroke-linejoin="round"/><path d="M43 41L38.2 49L41.6 47.6L44 50L46.4 46.6L48.4 48.6ZM59 45L55.6 49.2L58.4 48.4L60.4 50.4L62.6 49Z" fill="url(#tcg)"/><path d="M39 100C42 91 58 89 54.5 80.5C52 74.5 49.5 70 51.5 63.5L52.6 63.5C51.4 69.5 55 74 57.5 80C61 89.5 52 93 49 100Z" fill="url(#tcg)" opacity=".95"/><path d="M50 8.5L52.1 21.9L60.5 24L52.1 26.1L50 36L47.9 26.1L39.5 24L47.9 21.9Z" fill="url(#tcg)"/><path d="M50 15.5l1.3 6.8M50 15.5l-1.3 6.8" stroke="#fff6d8" stroke-width=".5" opacity=".7"/><path d="M44.2 18.2L50 24L55.8 18.2M44.2 29.8L50 24L55.8 29.8" fill="none" stroke="url(#tcg)" stroke-width=".9" stroke-linecap="round"/></g></svg><h1 class="ttitle">The Long Road North</h1><div class="trule"><i></i><b></b><i></i></div><p class="ttag">No one has prophesied you. You are one traveller on the old roads of the North.</p></header><div class="tlow"><p class="tplace"></p><div class="tcard"><p id="tnote" class="tnote" hidden></p><div class="tload"><div class="tbarw"><i id="tbar"></i></div><p id="tmsg">Setting out…</p></div></div><div class="tfoot"><span>v11.49</span><span id="tsafe"><button class="tlink" data-safe="1">Trouble starting? Safe mode</button></span></div></div></div></div><p id="nogl" class="hid mini">This device could not start 3D graphics (WebGL), so the world cannot be drawn.</p></div>
 <script src="three-r160.min.js" data-b></script>
 <script src="sound.js" data-b></script>
 <script src="itemicons.js" data-b></script>
