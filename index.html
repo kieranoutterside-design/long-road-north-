@@ -74,7 +74,7 @@ const ua=navigator.userAgent,IOS=/iPhone|iPad|iPod/.test(ua)||(/Macintosh/.test(
 let ask=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();ask=e;if($('inst'))offer()});addEventListener('appinstalled',()=>{ask=null;done()});
 
 /* 1. opened in a browser: how to put it on the phone */
-const here='<div class="row"><button class="tlink" id="here">Play here without installing</button></div>';
+const here='<div class="row"><button class="tlink" id="here">Play here without installing</button></div>',HQ=new URLSearchParams(HASH.slice(1)),es=t=>String(t).slice(0,30).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt(0)+';'),ASKED=HQ.get('w')?'<p style="padding-bottom:9px;border-bottom:1px solid rgba(217,182,90,.25)"><b>You’re invited to '+es(HQ.get('w'))+'.</b> Install the game, then tap Play together. The password is <b>'+es(HQ.get('p')||'')+'</b>.</p>':'';
 const wire=()=>{const b=$('here');if(b)b.onclick=go;const i=$('bi');if(i)i.onclick=async()=>{if(!ask)return offer(1);const a=ask;ask=null;a.prompt();const r=await a.userChoice.catch(()=>null);if(!r||r.outcome!=='accepted')ask=a}};
 function done(){put('<div id="inst"><h2>It’s on your phone</h2><p>Close this page and open <b>Long Road North</b> from your Home screen or your list of apps.</p></div>'+here);wire()}
 function offer(noAsk){
@@ -82,7 +82,7 @@ function offer(noAsk){
  else if(IOS)put('<div id="inst"><h2>Put it on your iPhone</h2><ol><li><span>Tap <b>Share</b> (on newer iPhones it’s behind the <b>…</b> button)</span>'+IC.share+'</li><li><span>Tap <b>Add to Home Screen</b>, then <b>Add</b></span>'+IC.add+'</li><li><span>Open it from your Home Screen</span>'+IC.home+'</li></ol></div>'+here);
  else if(ask&&!noAsk)put('<div id="inst"><p>Full screen, plays with no signal, and updates itself.</p><button class="tcont" id="bi"><span class="tc1">Install the game</span><small>Free, straight from this page</small></button></div>'+here);
  else put('<div id="inst"><h2>Put it on your '+(AND?'phone':'device')+'</h2><ol><li><span>Open the browser’s menu</span>'+IC.dots+'</li><li><span>Tap <b>Install app</b> or <b>Add to Home screen</b></span>'+IC.add+'</li><li><span>Open it from your Home screen</span>'+IC.home+'</li></ol><p class="sm">Already installed? Just open it from there.</p></div>'+here);
- wire()}
+ if(ASKED&&$('inst'))$('inst').insertAdjacentHTML('afterbegin',ASKED);wire()}
 
 /* 2. opened as an app for the first time: the whole game comes down once */
 async function first(l){const left=(await D.missing(l)).reduce((a,f)=>a+(f[3]||f[2]),0),n=Math.max(1,Math.round(MB(left))),half=left<.97*(l.dl||l.t);

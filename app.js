@@ -2,7 +2,7 @@
 'use strict';
 (()=>{
 const D=window.LRNDL,inst=D.inst(),AND=/Android/.test(navigator.userAgent),$=s=>document.querySelector(s);
-window.LRNAPP={v:'11.46',b:'5af3859e4d8b',inst};
+window.LRNAPP={v:'11.47',b:'6c51638f1beb',inst};
 /* full screen: an app already is; in a browser tab the first tap still asks for it, but the phone is never turned sideways by force */
 try{if(inst){const no=()=>Promise.reject(new Error('already full screen'));Element.prototype.requestFullscreen=no;Element.prototype.webkitRequestFullscreen=undefined}
  const o=window.screen&&screen.orientation;if(o&&o.lock)Object.defineProperty(o,'lock',{value:()=>Promise.reject(new Error('left to the phone')),configurable:true})}catch(e){}
